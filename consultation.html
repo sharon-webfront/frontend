@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediKiosk | Consultation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/consultation.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a href="dashboard.html" class="brand">
+            <div class="brand-logo">M</div>
+
+            <div>
+                <h2>MediKiosk</h2>
+                <span>Patient Care Portal</span>
+            </div>
+        </a>
+
+        <div class="header-actions">
+
+            <div class="language-switch">
+                <button class="language-btn active" data-lang="en" type="button">
+                    English
+                </button>
+
+                <button class="language-btn" data-lang="kn" type="button">
+                    ಕನ್ನಡ
+                </button>
+            </div>
+
+            <button class="help-btn" id="helpBtn" type="button">
+                Help
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <section class="page-heading">
+
+            <div>
+                <p class="eyebrow">PATIENT CONSULTATION</p>
+
+                <h1>Let's understand your health.</h1>
+
+                <p class="heading-description">
+                    Complete your details and share your health concerns.
+                </p>
+            </div>
+
+            <a href="dashboard.html" class="back-link">
+                ← Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- PROGRESS INDICATOR -->
+
+        <section class="progress-section">
+
+            <div class="progress-step active" id="progress1">
+                <span>1</span>
+                <p>Patient details</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" id="progress2">
+                <span>2</span>
+                <p>Consultation</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" id="progress3">
+                <span>3</span>
+                <p>Review</p>
+            </div>
+
+        </section>
+
+
+        <!-- STEP 1: PATIENT DETAILS -->
+
+        <section class="stage active" id="detailsStage">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">STEP 01</p>
+
+                <h2>Basic patient information</h2>
+
+                <p>
+                    Please provide a few details before beginning your consultation.
+                </p>
+
+            </div>
+
+
+            <form id="patientDetailsForm" class="details-card">
+
+                <div class="form-group">
+
+                    <label for="patientName">Full name</label>
+
+                    <input
+                        type="text"
+                        id="patientName"
+                        name="patientName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Date of birth</label>
+
+                        <div class="dob-row">
+
+                            <select id="dobDay" name="dobDay" aria-label="Day" required>
+                                <option value="">Day</option>
+                            </select>
+
+                            <select id="dobMonth" name="dobMonth" aria-label="Month" required>
+                                <option value="">Month</option>
+                            </select>
+
+                            <select id="dobYear" name="dobYear" aria-label="Year" required>
+                                <option value="">Year</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Calculated age</label>
+
+                        <div class="age-display" id="calculatedAge" aria-live="polite">
+                            Select your date of birth
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="patientGender">Gender</label>
+
+                    <select id="patientGender" name="gender" required>
+
+                        <option value="">Select gender</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="patientLanguage">
+                        Preferred consultation language
+                    </label>
+
+                    <select id="patientLanguage" name="language" required>
+
+                        <option value="en">English</option>
+                        <option value="kn">Kannada</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-note">
+
+                    <span>ⓘ</span>
+
+                    <p>
+                        Your information will be used to prepare your patient case sheet.
+                        Saving will be connected to the team backend during integration.
+                    </p>
+
+                </div>
+
+
+                <button type="submit" class="primary-btn">
+                    Continue to consultation →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- STEP 2: CONSULTATION -->
+
+        <section class="stage" id="interviewStage">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">STEP 02</p>
+
+                <h2>Tell us how you're feeling</h2>
+
+                <p>
+                    Answer the questions during your guided consultation.
+                </p>
+
+            </div>
+
+
+            <div class="consultation-layout">
+
+
+                <div class="conversation-card">
+
+                    <div class="conversation-header">
+
+                        <div class="assistant-avatar">M</div>
+
+                        <div>
+                            <h3>Consultation conversation</h3>
+                            <p>AI-guided patient interview</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="conversation-content">
+
+                        <div class="empty-conversation">
+
+                            <div class="empty-icon">✦</div>
+
+                            <h3>Your consultation will appear here</h3>
+
+                            <p>
+                                The actual questions from the team's AI pipeline
+                                will appear in this space after integration.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="answer-area">
+
+                        <textarea
+                            id="patientAnswer"
+                            placeholder="Your text response will be entered here after the interview is connected..."
+                            disabled
+                        ></textarea>
+
+
+                        <div class="answer-actions">
+
+                            <button class="voice-btn" type="button" disabled>
+                                🎙 Speak
+                            </button>
+
+                            <button class="send-btn" type="button" disabled>
+                                Send response
+                            </button>
+
+                        </div>
+
+
+                        <p class="integration-note">
+                            Text submission and voice recording will be activated
+                            when the team's backend and voice services are connected.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <aside class="consultation-sidebar">
+
+                    <div class="sidebar-card">
+
+                        <h3>What may be discussed?</h3>
+
+                        <ul>
+                            <li>Your main health concern</li>
+                            <li>How long you have experienced it</li>
+                            <li>Pain intensity</li>
+                            <li>Allergies and medications</li>
+                            <li>Other relevant medical history</li>
+                        </ul>
+
+                        <p class="sidebar-note">
+                            The AI pipeline determines which questions to ask.
+                        </p>
+
+                    </div>
+
+
+                    <div class="sidebar-card privacy-card">
+
+                        <h3>Your information</h3>
+
+                        <p>
+                            Your responses are intended for your medical case
+                            sheet and doctor review.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <div class="stage-actions">
+
+                <button class="primary-btn" id="goToReviewBtn" type="button">
+                    Continue to review →
+                </button>
+
+                <button class="secondary-btn" id="backToDetailsBtn" type="button">
+                    ← Back to patient details
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STEP 3: REVIEW -->
+
+        <section class="stage" id="reviewStage">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">STEP 03</p>
+
+                <h2>Review your case information</h2>
+
+                <p>
+                    Review the information gathered during your consultation.
+                </p>
+
+            </div>
+
+
+            <div class="review-card">
+
+
+                <div class="review-header">
+
+                    <div>
+                        <h3>Patient information</h3>
+                        <p>Basic details provided by the patient</p>
+                    </div>
+
+                </div>
+
+
+                <div class="review-grid">
+
+                    <div class="review-field">
+                        <span>Patient name</span>
+                        <strong id="reviewName">—</strong>
+                    </div>
+
+                    <div class="review-field">
+                        <span>Age</span>
+                        <strong id="reviewAge">—</strong>
+                    </div>
+
+                    <div class="review-field">
+                        <span>Gender</span>
+                        <strong id="reviewGender">—</strong>
+                    </div>
+
+                    <div class="review-field">
+                        <span>Language</span>
+                        <strong id="reviewLanguage">—</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="review-divider"></div>
+
+
+                <div class="review-header">
+
+                    <div>
+                        <h3>Consultation transcript</h3>
+                        <p>Actual conversation transcript from the interview</p>
+                    </div>
+
+                </div>
+
+
+                <div class="review-empty">
+                    The transcript will appear here after the voice and
+                    consultation services are integrated.
+                </div>
+
+
+                <div class="review-divider"></div>
+
+
+                <div class="review-header">
+
+                    <div>
+                        <h3>Extracted medical information</h3>
+                        <p>Information processed by the team's AI pipeline</p>
+                    </div>
+
+                </div>
+
+
+                <div class="review-empty">
+                    The extracted case information will appear here after
+                    integration. No sample medical information is displayed.
+                </div>
+
+            </div>
+
+
+            <p class="integration-note review-note">
+                Case review and submission will be enabled after the actual
+                interview and case-sheet API flow is connected.
+            </p>
+
+
+            <button class="secondary-btn" id="backToInterviewBtn" type="button">
+                ← Back to consultation
+            </button>
+
+        </section>
+
+
+        <!-- HELP PANEL -->
+
+        <div class="help-panel hidden" id="helpPanel">
+
+            <button class="close-help" id="closeHelpBtn" type="button" aria-label="Close help">
+                ×
+            </button>
+
+            <h3>Need help?</h3>
+
+            <p>
+                Start by entering your basic details. The consultation section
+                will guide you through the next steps once connected.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/consultation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en" id="pageRoot">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediKiosk | Patient Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-page">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <a href="index.html" class="brand">
+                <span class="brand-logo">M</span>
+
+                <span class="brand-text">
+                    <strong>MediKiosk</strong>
+                    <small id="brandSubtitle">Patient Portal</small>
+                </span>
+            </a>
+
+            <div class="header-actions">
+
+                <!-- LANGUAGE SELECTOR -->
+                <div class="language-switcher">
+
+                    <button type="button"
+                        class="language-btn active"
+                        data-lang="en">
+                        English
+                    </button>
+
+                    <button type="button"
+                        class="language-btn"
+                        data-lang="kn">
+                        ಕನ್ನಡ
+                    </button>
+
+                </div>
+
+                <!-- HELP BUTTON -->
+                <button type="button"
+                    class="help-btn"
+                    id="helpBtn"
+                    aria-label="Help"
+                    aria-expanded="false">
+
+                    <span class="help-icon">?</span>
+                    <span class="help-text" data-translate="help">Help</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- HELP PANEL -->
+        <section class="help-panel hidden" id="helpPanel">
+
+            <div class="help-panel-heading">
+                <h2 data-translate="helpTitle">How to use MediKiosk</h2>
+
+                <button type="button"
+                    id="closeHelpBtn"
+                    class="close-help-btn"
+                    aria-label="Close help">
+                    &times;
+                </button>
+            </div>
+
+            <p data-translate="helpDescription">
+                Start a consultation to share your health concerns.
+                Your responses will help prepare information for your doctor.
+            </p>
+
+            <p data-translate="helpPrevious">
+                Your previous case sheets will appear in the Previous Cases section.
+            </p>
+
+        </section>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="eyebrow" data-translate="patientDashboard">
+                        PATIENT DASHBOARD
+                    </p>
+
+                    <h1 data-translate="welcomeHeading">
+                        Welcome to MediKiosk.
+                    </h1>
+
+                    <p class="welcome-description"
+                        data-translate="welcomeDescription">
+
+                        Your health story matters. Start a consultation
+                        whenever you're ready.
+
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- START CONSULTATION -->
+            <section class="consultation-card">
+
+                <div class="consultation-content">
+
+                    <span class="card-label"
+                        data-translate="startHere">
+                        START HERE
+                    </span>
+
+                    <h2 data-translate="consultationHeading">
+                        Ready to talk about your health?
+                    </h2>
+
+                    <p data-translate="consultationDescription">
+                        Share your symptoms and health concerns through
+                        a guided patient consultation.
+                    </p>
+
+                    <button type="button"
+                        class="primary-btn"
+                        id="startConsultationBtn">
+
+                        <span data-translate="startConsultation">
+                            Start Consultation
+                        </span>
+
+                        <span class="button-arrow">&rarr;</span>
+
+                    </button>
+
+                </div>
+
+                <div class="consultation-decoration" aria-hidden="true">
+
+                    <div class="decoration-circle circle-one"></div>
+                    <div class="decoration-circle circle-two"></div>
+
+                    <div class="medical-symbol">
+                        +
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION CARDS -->
+            <section class="information-grid">
+
+                <article class="information-card">
+
+                    <div class="information-icon icon-one">
+                        <span aria-hidden="true">&#10003;</span>
+                    </div>
+
+                    <h3 data-translate="guidedTitle">
+                        Guided Conversation
+                    </h3>
+
+                    <p data-translate="guidedDescription">
+                        Share your health concerns through a structured
+                        consultation process.
+                    </p>
+
+                </article>
+
+
+                <article class="information-card">
+
+                    <div class="information-icon icon-two">
+                        <span aria-hidden="true">&#9825;</span>
+                    </div>
+
+                    <h3 data-translate="caseSheetTitle">
+                        Doctor-ready Case Sheet
+                    </h3>
+
+                    <p data-translate="caseSheetDescription">
+                        Your consultation information can be organised
+                        into a case sheet for doctor review.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- PREVIOUS CASES -->
+            <section class="previous-cases" id="previousCases">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow"
+                            data-translate="yourHistory">
+                            YOUR HISTORY
+                        </p>
+
+                        <h2 data-translate="previousCases">
+                            Previous Cases
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <!--
+                    Actual case records will be loaded here
+                    after backend integration.
+                    No sample patient records are included.
+                -->
+
+                <div class="empty-state" id="emptyCasesState">
+
+                    <div class="empty-icon" aria-hidden="true">
+                        &#128196;
+                    </div>
+
+                    <h3 data-translate="noCasesTitle">
+                        Your case history will appear here.
+                    </h3>
+
+                    <p data-translate="noCasesDescription">
+                        Previous consultation records will be displayed
+                        here once they are available.
+                    </p>
+
+                </div>
+
+                <!-- Backend case records will be inserted here later -->
+                <div class="case-list" id="caseList"></div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p data-translate="footer">
+                MediKiosk · Patient Care Portal
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,828 @@
+
+/* =====================================
+   MediKiosk - Patient Dashboard
+   Lemon & Olive Theme
+===================================== */
+
+/* 1. COLOR PALETTE */
+
+:root {
+    --lemon: #FFFF66;
+    --golden-yellow: #FFE566;
+    --muted-olive: #D6D58B;
+    --olive: #B3B347;
+    --deep-olive: #4F5540;
+
+    --background: #FFFDF2;
+    --white: #FFFFFF;
+    --soft-background: #F1EFD9;
+    --muted-text: #77784D;
+    --border: #E4E0C5;
+}
+
+
+/* 2. GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--deep-olive);
+    font-family: "DM Sans", sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--deep-olive);
+    outline-offset: 4px;
+}
+
+
+/* 3. DASHBOARD PAGE */
+
+.dashboard-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* 4. HEADER */
+
+.dashboard-header {
+    width: 100%;
+    padding: 20px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: var(--deep-olive);
+}
+
+.brand-logo {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--olive);
+    color: var(--white);
+
+    border-radius: 13px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-text strong {
+    font-family: "Manrope", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-text small {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+/* 5. LANGUAGE SELECTOR */
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px;
+    background: var(--soft-background);
+    border-radius: 30px;
+}
+
+.language-btn {
+    padding: 9px 15px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: transparent;
+    color: var(--deep-olive);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.language-btn.active {
+    background: var(--golden-yellow);
+    color: var(--deep-olive);
+}
+
+.language-btn:hover:not(.active) {
+    background: var(--muted-olive);
+}
+
+
+/* 6. HELP BUTTON */
+
+.help-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    background: var(--white);
+    color: var(--deep-olive);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.help-btn:hover {
+    background: var(--muted-olive);
+}
+
+.help-icon {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--olive);
+    color: var(--white);
+
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+
+/* 7. HELP PANEL */
+
+.help-panel {
+    width: 86%;
+    max-width: 1050px;
+
+    margin: 20px auto 0;
+    padding: 22px 25px;
+
+    background: var(--soft-background);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.help-panel.hidden {
+    display: none !important;
+}
+
+.help-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 12px;
+}
+
+.help-panel-heading h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+    color: var(--deep-olive);
+}
+
+.close-help-btn {
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--white);
+    color: var(--deep-olive);
+
+    font-size: 21px;
+}
+
+.help-panel p {
+    margin-top: 8px;
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* 8. MAIN CONTENT */
+
+.dashboard-main {
+    width: 86%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 55px 0;
+
+    flex: 1;
+}
+
+
+/* 9. WELCOME SECTION */
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+
+    color: var(--olive);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.welcome-section h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    color: var(--deep-olive);
+}
+
+.welcome-description {
+    max-width: 650px;
+
+    margin-top: 14px;
+
+    color: var(--muted-text);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* 10. START CONSULTATION CARD */
+
+.consultation-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 265px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 40px 45px;
+
+    background: var(--muted-olive);
+    border-radius: 22px;
+}
+
+.consultation-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 580px;
+}
+
+.card-label {
+    display: inline-block;
+
+    margin-bottom: 15px;
+    padding: 7px 12px;
+
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--deep-olive);
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.consultation-content h2 {
+    margin-bottom: 12px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    color: var(--deep-olive);
+}
+
+.consultation-content p {
+    max-width: 480px;
+
+    margin-bottom: 25px;
+
+    color: var(--deep-olive);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* Start button */
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 14px 22px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--deep-olive);
+    color: var(--white);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.primary-btn:hover {
+    background: #373D2D;
+    transform: translateY(-2px);
+}
+
+.button-arrow {
+    font-size: 19px;
+}
+
+
+/* Decorative medical symbol */
+
+.consultation-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 35%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 230px;
+    height: 230px;
+
+    background: rgba(255, 229, 102, 0.75);
+    right: 25px;
+    top: 20px;
+}
+
+.circle-two {
+    width: 145px;
+    height: 145px;
+
+    background: rgba(255, 255, 255, 0.55);
+    right: 105px;
+    bottom: -35px;
+}
+
+.medical-symbol {
+    position: relative;
+    z-index: 1;
+
+    width: 95px;
+    height: 95px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+    color: var(--olive);
+
+    border-radius: 25px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 75px;
+    font-weight: 500;
+}
+
+
+/* 11. INFORMATION CARDS */
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    margin-top: 28px;
+}
+
+.information-card {
+    padding: 25px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.information-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(79, 85, 64, 0.08);
+}
+
+.information-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 13px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.icon-one {
+    background: #F1EFD9;
+    color: var(--deep-olive);
+}
+
+.icon-two {
+    background: #FFF2BD;
+    color: #77723C;
+}
+
+.information-card h3 {
+    margin-bottom: 10px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+
+    color: var(--deep-olive);
+}
+
+.information-card p {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* 12. PREVIOUS CASES */
+
+.previous-cases {
+    margin-top: 55px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+
+    color: var(--deep-olive);
+}
+
+
+/* Empty state */
+
+.empty-state {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+}
+
+.empty-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 17px;
+
+    background: var(--soft-background);
+    color: var(--deep-olive);
+
+    border-radius: 15px;
+
+    font-size: 25px;
+}
+
+.empty-state h3 {
+    margin-bottom: 9px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    color: var(--deep-olive);
+}
+
+.empty-state p {
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* Case list - actual backend records later */
+
+.case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* 13. FOOTER */
+
+.dashboard-footer {
+    padding: 22px 7%;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+    background: var(--soft-background);
+}
+
+.dashboard-footer p {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* 14. TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .dashboard-main {
+        width: 90%;
+        padding: 45px 0;
+    }
+
+    .dashboard-header {
+        padding: 18px 5%;
+    }
+
+    .consultation-card {
+        padding: 35px;
+    }
+
+    .consultation-decoration {
+        width: 30%;
+        opacity: 0.8;
+    }
+
+    .circle-one {
+        width: 180px;
+        height: 180px;
+    }
+
+    .circle-two {
+        width: 120px;
+        height: 120px;
+    }
+
+}
+
+
+/* 15. MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .dashboard-header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
+    }
+
+    .brand-text strong {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .language-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .help-btn {
+        padding: 8px 11px;
+    }
+
+    .help-text {
+        display: none;
+    }
+
+    .dashboard-main {
+        width: 90%;
+        padding: 35px 0;
+    }
+
+    .welcome-section {
+        margin-bottom: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 30px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+    }
+
+    .consultation-card {
+        min-height: 260px;
+        padding: 28px 24px;
+        border-radius: 17px;
+    }
+
+    .consultation-content {
+        max-width: 100%;
+    }
+
+    .consultation-content h2 {
+        font-size: 24px;
+    }
+
+    .consultation-content p {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .consultation-decoration {
+        opacity: 0.16;
+        width: 100%;
+        pointer-events: none;
+    }
+
+    .information-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .information-card {
+        padding: 22px;
+    }
+
+    .previous-cases {
+        margin-top: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .empty-state {
+        padding: 35px 18px;
+    }
+
+    .help-panel {
+        width: 90%;
+        padding: 18px;
+    }
+
+    .dashboard-footer {
+        padding: 18px 5%;
+    }
+
+}
+
+
+/* 16. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+    .dashboard-header {
+        gap: 12px;
+    }
+
+    .brand-text strong {
+        font-size: 16px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .language-switcher {
+        gap: 2px;
+        padding: 3px;
+    }
+
+    .language-btn {
+        padding: 7px 8px;
+        font-size: 10px;
+    }
+
+    .help-btn {
+        padding: 7px 9px;
+    }
+
+    .welcome-section h1 {
+        font-size: 27px;
+    }
+
+    .consultation-card {
+        padding: 24px 19px;
+    }
+
+    .consultation-content h2 {
+        font-size: 21px;
+    }
+
+    .primary-btn {
+        padding: 13px 16px;
+        font-size: 13px;
+    }
+
+}

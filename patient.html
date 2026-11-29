@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en" id="pageRoot">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediKiosk | Patient Account</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Patient CSS -->
+    <link rel="stylesheet" href="css/patient.css">
+</head>
+
+<body>
+
+    <main class="patient-page">
+
+        <!-- Left Illustration Section -->
+        <section class="patient-visual">
+
+            <a href="index.html" class="patient-brand">
+                <span class="brand-logo">M</span>
+                <span>MediKiosk</span>
+            </a>
+
+            <div class="visual-content">
+
+                <h1 id="visualHeading">Your health matters.</h1>
+
+                <p id="visualDescription">
+                    A simpler way to share your health story
+                    and keep your doctor informed.
+                </p>
+
+                <div class="patient-illustration">
+
+    <img
+        src="assets/patient-illustration.jpg"
+        alt="Doctor consulting with a patient"
+        class="patient-image"
+    >
+
+</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Right Account Section -->
+        <section class="patient-account">
+
+            <!-- Language Selector -->
+            <div class="language-switcher">
+
+                <button
+                    type="button"
+                    class="language-btn active"
+                    data-lang="en">
+                    English
+                </button>
+
+                <button
+                    type="button"
+                    class="language-btn"
+                    data-lang="kn">
+                    ಕನ್ನಡ
+                </button>
+
+            </div>
+
+
+            <div class="account-container">
+
+                <!-- Account Heading -->
+                <div class="account-heading">
+
+                    <h2 id="formHeading">Welcome back</h2>
+
+                    <p id="formDescription">
+                        Sign in to continue to your patient account.
+                    </p>
+
+                </div>
+
+
+                <!-- Login and Registration Tabs -->
+                <div class="account-tabs">
+
+                    <button
+                        type="button"
+                        class="tab-btn active"
+                        id="loginTab"
+                        data-translate="login">
+                        Login
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tab-btn"
+                        id="registerTab"
+                        data-translate="register">
+                        Register
+                    </button>
+
+                </div>
+
+
+                <!-- Login Form -->
+                <form id="loginForm" class="account-form">
+
+                    <div class="form-group">
+
+                        <label
+                            for="loginUsername"
+                            data-translate="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="loginUsername"
+                            name="username"
+                            data-placeholder="enterUsername"
+                            placeholder="Enter your username"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label
+                            for="loginPassword"
+                            data-translate="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            data-placeholder="enterPassword"
+                            placeholder="Enter your password"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="account-submit"
+                        data-translate="login">
+                        Login
+                    </button>
+
+                    <p class="form-message" id="loginMessage"></p>
+
+                </form>
+
+
+                <!-- Registration Form -->
+                <form id="registerForm" class="account-form hidden">
+
+                    <div class="form-group">
+
+                        <label
+                            for="registerUsername"
+                            data-translate="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registerUsername"
+                            name="username"
+                            data-placeholder="chooseUsername"
+                            placeholder="Choose a username"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label
+                            for="registerPassword"
+                            data-translate="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            name="password"
+                            data-placeholder="createPassword"
+                            placeholder="Create a password"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="account-submit"
+                        data-translate="createAccount">
+                        Create Account
+                    </button>
+
+                    <p class="form-message" id="registerMessage"></p>
+
+                </form>
+
+
+                <!-- Footer -->
+                <p class="account-footer" id="accountFooter">
+                    Your health information deserves care and privacy.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Patient JavaScript -->
+    <script src="js/patient.js"></script>
+
+</body>
+
+</html>
+

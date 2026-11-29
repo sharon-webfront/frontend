@@ -1,636 +1,333 @@
+
 /* =================================
-   MEDIKIOSK - HEALTHCARE THEME
+   MediKiosk - Patient Welcome Page
+   Lemon & Olive Theme
 ================================= */
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+/* 1. COLOR PALETTE */
 
 :root {
-    --primary: #087f83;
-    --primary-dark: #075e63;
-    --navy: #173b57;
-    --mint: #e5f5f1;
-    --light-blue: #edf6fb;
-    --background: #f3f8fa;
-    --white: #ffffff;
-    --text: #263d4d;
-    --muted: #718493;
-    --border: #dce8ed;
+    --lemon: #FFFF66;
+    --golden-yellow: #FFE566;
+    --muted-olive: #D6D58B;
+    --olive: #B3B347;
+    --deep-olive: #4F5540;
+
+    --background: #FFFDF2;
+    --white: #FFFFFF;
 }
+
+
+/* 2. GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 3. BODY */
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
     min-height: 100vh;
+    background: var(--background);
+    color: var(--deep-olive);
+    font-family: 'DM Sans', sans-serif;
 }
 
-/* HEADER */
 
-.header {
-    background: linear-gradient(120deg, #075e63, #087f83, #39a69b);
-    color: white;
-    text-align: center;
-    padding: 35px 20px 40px;
-    box-shadow: 0 4px 15px rgba(7, 94, 99, 0.15);
-}
+/* 4. HEADER */
 
-.header h1 {
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.header p {
-    margin-top: 5px;
-    font-size: 14px;
-    color: #e0f5f1;
-    letter-spacing: 0.5px;
-}
-
-/* MAIN CONTAINER */
-
-.container {
-    width: 90%;
-    max-width: 780px;
-    margin: 40px auto;
-}
-
-/* CARDS */
-
-.card {
-    background: var(--white);
-    padding: 35px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    box-shadow: 0 10px 35px rgba(32, 74, 95, 0.08);
-}
-
-h2 {
-    color: var(--navy);
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.card > p {
-    color: var(--muted);
-    margin-bottom: 18px;
-}
-
-h3 {
-    color: var(--primary-dark);
-    font-size: 18px;
-    margin-top: 30px;
-    margin-bottom: 14px;
-    padding: 10px 13px;
-    background: var(--mint);
-    border-left: 4px solid var(--primary);
-    border-radius: 5px;
-}
-
-/* LABELS */
-
-label {
-    display: block;
-    color: var(--navy);
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 17px;
-    margin-bottom: 7px;
-}
-
-/* INPUTS */
-
-input,
-select,
-textarea {
+.welcome-header {
     width: 100%;
-    padding: 13px 14px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    font-size: 14px;
-    font-family: inherit;
-    color: var(--text);
-    background: #fbfdfe;
-    transition: 0.2s ease;
-}
+    padding: 22px 7%;
 
-input::placeholder,
-textarea::placeholder {
-    color: #a2b0ba;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(8, 127, 131, 0.12);
-    background: white;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 75px;
-}
-
-/* BUTTONS */
-
-button {
-    border: none;
-    border-radius: 9px;
-    padding: 13px 19px;
-    font-size: 14px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-button:hover {
-    transform: translateY(-2px);
-    opacity: 0.93;
-}
-
-.primary-btn {
-    background: var(--primary);
-    color: white;
-}
-
-.primary-btn:hover {
-    background: var(--primary-dark);
-}
-
-.secondary-btn {
-    background: var(--light-blue);
-    color: var(--navy);
-    border: 1px solid #d6e6ef;
-}
-
-.submit-btn {
-    background: var(--navy);
-    color: white;
-}
-
-.logout-btn {
-    background: #fff0ef;
-    color: #b64b46;
-    padding: 10px 16px;
-    margin-top: 0;
-}
-
-/* BUTTON GROUP */
-
-.button-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.button-group button {
-    margin-top: 0;
-}
-
-/* LOGIN BUTTON */
-
-#loginForm .primary-btn {
-    width: 100%;
-    margin-top: 25px;
-}
-
-/* TOP ROW */
-
-.top-row {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    justify-content: space-between;
+
+    background: var(--background);
 }
 
-/* MESSAGES */
 
-.message {
-    margin-top: 17px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--primary-dark);
+/* Branding */
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 13px;
 }
 
-.small-text {
+.brand-logo {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--olive);
+    color: var(--white);
+
+    border-radius: 14px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand-name h2 {
+    color: var(--deep-olive);
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand-name p {
+    margin-top: 3px;
+    color: #77784D;
     font-size: 12px;
-    color: var(--muted);
-    margin-top: 14px;
 }
 
-/* HIDDEN SECTION */
 
-.hidden {
-    display: none;
+/* 5. LANGUAGE SELECTOR */
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px;
+
+    background: #F1EFD9;
+    border-radius: 30px;
 }
 
-/* FOOTER */
+.language-btn {
+    padding: 9px 17px;
 
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 25px 15px;
+    border: none;
+    border-radius: 25px;
+
+    background: transparent;
+    color: var(--deep-olive);
+
+    font-family: inherit;
     font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
 }
 
-/* MOBILE RESPONSIVENESS */
+.language-btn.active {
+    background: var(--golden-yellow);
+    color: var(--deep-olive);
+}
+
+.language-btn:hover {
+    background: var(--muted-olive);
+}
+
+
+/* 6. MAIN WELCOME SECTION */
+
+.welcome-container {
+    min-height: 78vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 55px;
+    padding: 45px 7%;
+}
+
+
+/* 7. WELCOME CONTENT */
+
+.welcome-content {
+    flex: 1;
+    max-width: 550px;
+}
+
+.welcome-content h1 {
+    margin-bottom: 23px;
+
+    color: var(--deep-olive);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.welcome-content p {
+    max-width: 480px;
+
+    margin-bottom: 32px;
+
+    color: #747653;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* 8. CONTINUE BUTTON */
+
+#continueBtn {
+    padding: 15px 28px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--golden-yellow);
+    color: var(--deep-olive);
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#continueBtn:hover {
+    background: var(--olive);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+
+/* 9. ILLUSTRATION */
+
+.welcome-illustration {
+    flex: 1;
+    min-width: 0;
+    min-height: 400px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: var(--muted-olive);
+    border-radius: 45% 45% 35% 35%;
+}
+
+.welcome-image {
+    display: block;
+
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+
+/* 10. FOCUS ACCESSIBILITY */
+
+button:focus-visible {
+    outline: 3px solid var(--deep-olive);
+    outline-offset: 4px;
+}
+
+
+/* 11. TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .welcome-container {
+        gap: 30px;
+        padding: 40px 5%;
+    }
+
+    .welcome-content h1 {
+        font-size: 42px;
+    }
+
+    .welcome-illustration {
+        min-height: 320px;
+        padding: 15px;
+    }
+
+}
+
+
+/* 12. MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
 
-    .header {
-        padding: 27px 15px;
+    .welcome-header {
+        padding: 18px 5%;
+        gap: 12px;
     }
 
-    .header h1 {
-        font-size: 28px;
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
     }
 
-    .container {
-        width: 94%;
-        margin: 22px auto;
+    .brand-name h2 {
+        font-size: 18px;
     }
 
-    .card {
-        padding: 22px 18px;
-        border-radius: 13px;
+    .brand-name p {
+        font-size: 10px;
     }
 
-    h2 {
-        font-size: 22px;
+    .language-selector {
+        gap: 2px;
+        padding: 3px;
     }
 
-    .top-row {
+    .language-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .welcome-container {
+        min-height: auto;
+
         flex-direction: column;
-        align-items: flex-start;
+        text-align: center;
+
+        gap: 30px;
+        padding: 45px 6%;
     }
 
-    .button-group {
-        flex-direction: column;
-    }
-
-    .button-group button {
+    .welcome-content {
         width: 100%;
     }
-}
-/* WEEK 2: VOICE RECORDING DESIGN */
 
-.voice-section {
-    margin-top: 25px;
-    padding: 20px;
-    background: #eaf6f5;
-    border: 1px solid #c8e5e1;
-    border-radius: 12px;
-}
+    .welcome-content h1 {
+        font-size: 36px;
+    }
 
-.voice-section h3 {
-    color: #075e63;
-    margin-bottom: 10px;
-}
+    .welcome-content p {
+        font-size: 14px;
+    }
 
-.voice-section p {
-    color: #405568;
-    line-height: 1.6;
-}
+    #continueBtn {
+        width: 100%;
+    }
 
-.recording-controls {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 18px 0;
-}
+    .welcome-illustration {
+        width: 100%;
+        min-height: 230px;
+        padding: 15px;
 
-#startRecordingBtn,
-#stopRecordingBtn {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-}
+        border-radius: 30px;
+    }
 
-#startRecordingBtn {
-    background: #087f83;
-    color: white;
-}
+    .welcome-image {
+        max-width: 340px;
+    }
 
-#stopRecordingBtn {
-    background: #b84242;
-    color: white;
-}
-
-#startRecordingBtn:disabled,
-#stopRecordingBtn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-#recordingTimer {
-    font-size: 25px;
-    font-weight: bold;
-    color: #075e63;
-}
-
-#audioPlayback {
-    width: 100%;
-    margin-top: 12px;
-}
-
-/* WEEK 2 - TASK 2: AUDIO UPLOAD */
-
-.upload-section {
-    margin-top: 20px;
-    padding: 20px;
-    background: #f0f7fb;
-    border: 1px solid #c9dfe9;
-    border-radius: 12px;
-}
-
-.upload-section h3 {
-    color: #173b57;
-    margin-bottom: 10px;
-}
-
-.upload-section p {
-    color: #405568;
-    line-height: 1.6;
-}
-
-.upload-label {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 12px 20px;
-    background: #087f83;
-    color: white;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.upload-label:hover {
-    background: #075e63;
-}
-
-#audioFile {
-    display: none;
-}
-
-#uploadedAudioPlayback {
-    display: block;
-    width: 100%;
-    margin-top: 15px;
-}
-
-#uploadedAudioPlayback[hidden] {
-    display: none;
-}
-
-/* WEEK 2 - TASK 3: TRANSCRIPT DESIGN */
-
-.transcript-section {
-    margin-top: 20px;
-    padding: 20px;
-    background: #f1f7fa;
-    border: 1px solid #cbdfe8;
-    border-radius: 12px;
-}
-
-.transcript-section h3 {
-    color: #173b57;
-    margin-bottom: 10px;
-}
-
-.transcript-section label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #173b57;
-}
-
-#transcriptText {
-    width: 100%;
-    min-height: 130px;
-    padding: 12px;
-    border: 1px solid #b8ced8;
-    border-radius: 8px;
-    resize: vertical;
-    font-family: inherit;
-    font-size: 15px;
-    line-height: 1.6;
-    box-sizing: border-box;
-}
-
-#characterCount {
-    text-align: right;
-    font-size: 13px;
-    color: #607785;
-    margin-top: 6px;
-}
-
-.transcript-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.transcript-buttons button {
-    padding: 11px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-#clearTranscriptBtn {
-    background: #e5e9ed;
-    color: #34495e;
-}
-
-#saveTranscriptBtn {
-    background: #087f83;
-    color: white;
-}
-
-.transcript-buttons button:hover {
-    opacity: 0.85;
-}
-
-/* WEEK 2 - TASK 4: TRANSCRIPT REVIEW */
-
-.transcript-review {
-    margin-top: 20px;
-    padding: 18px;
-    background: #e8f5f1;
-    border: 1px solid #b8ddd2;
-    border-radius: 10px;
-}
-
-.transcript-review h4 {
-    color: #075e63;
-    margin-top: 0;
-    margin-bottom: 10px;
-}
-
-.transcript-review p {
-    color: #405568;
-    line-height: 1.6;
-}
-
-#confirmTranscriptBtn {
-    margin-top: 10px;
-    padding: 12px 20px;
-    background: #087f83;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#confirmTranscriptBtn:hover {
-    background: #075e63;
-}
-
-#confirmTranscriptBtn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-/* WEEK 2 TASK 5: AUDIO PROCESSING STATUS */
-
-.processing-section {
-    margin-top: 20px;
-    padding: 20px;
-    background: #fff8ed;
-    border: 1px solid #f0d9b5;
-    border-radius: 12px;
-}
-
-.processing-section h3 {
-    color: #80551d;
-    margin-bottom: 12px;
-}
-
-#processingStatus {
-    font-weight: 600;
-    color: #405568;
-    margin-bottom: 12px;
-}
-
-#processingMessage {
-    color: #607785;
-    margin-top: 12px;
-    line-height: 1.5;
-}
-
-.processing-progress {
-    width: 100%;
-    height: 12px;
-    background: #e5e7eb;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0;
-}
-
-#processingProgressBar {
-    width: 0%;
-    height: 100%;
-    background: #087f83;
-    border-radius: 20px;
-    transition: width 0.3s ease;
-}
-
-#processAudioBtn,
-#retryProcessingBtn {
-    margin-top: 12px;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    background: #087f83;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#retryProcessingBtn {
-    background: #526779;
-}
-
-#processAudioBtn:disabled,
-#retryProcessingBtn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-/* WEEK 2 TASK 6: USE TRANSCRIPT */
-
-#useTranscriptBtn {
-    margin-top: 10px;
-    margin-left: 8px;
-    padding: 12px 20px;
-    background: #315f86;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#useTranscriptBtn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-#useTranscriptBtn:hover:not(:disabled) {
-    background: #244968;
-}
-
-/* AUDIO SYMPTOM INPUT */
-
-.audio-section {
-    margin: 25px 0;
-    padding: 20px;
-    background: #f3f7f8;
-    border-radius: 10px;
-}
-
-.audio-section h4 {
-    margin-top: 20px;
-    margin-bottom: 10px;
-}
-
-.audio-section button {
-    margin: 6px 4px;
-}
-
-.audio-section textarea,
-.audio-section input[type="file"] {
-    width: 100%;
-    margin: 10px 0;
-}
-
-.progress-container {
-    width: 100%;
-    height: 12px;
-    background: #ddd;
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 12px 0;
-}
-
-#processingProgressBar {
-    width: 0%;
-    height: 100%;
-    background: #087f8c;
-    transition: width 0.3s;
 }
