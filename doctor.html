@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,412 +10,191 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="css/doctor.css">
 </head>
 
 <body>
 
-    <div class="dashboard-layout">
+    <!-- TOP BAR -->
+    <header class="topbar">
 
-        <!-- SIDEBAR -->
+        <a href="doctor.html" class="brand">
+            <div class="brand-logo">M</div>
+            <div>
+                <h2>MediKiosk</h2>
+                <span>Clinician Review Workspace</span>
+            </div>
+        </a>
 
-        <aside class="sidebar">
+        <div class="header-actions">
+            <span class="clinician-pill">Doctor Portal</span>
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Log out
+            </button>
+        </div>
 
-            <div class="brand">
-                <div class="brand-logo">M</div>
+    </header>
 
-                <div>
-                    <h2>MediKiosk</h2>
-                    <span>Doctor Portal</span>
-                </div>
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <section class="page-header">
+            <div>
+                <p class="eyebrow">CLINICAL INTAKE OVERVIEW</p>
+                <h1>Patient Case Sheets</h1>
+            </div>
+        </section>
+
+        <!-- OVERVIEW STATS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Patients</span>
+                <strong id="totalPatients">0</strong>
             </div>
 
-            <nav class="sidebar-nav">
-
-                <p class="nav-heading">WORKSPACE</p>
-
-                <a href="#" class="nav-link active">
-                    <span>▦</span>
-                    Dashboard
-                </a>
-
-                <a href="#patients" class="nav-link">
-                    <span>♙</span>
-                    Patients
-                </a>
-
-                <a href="#cases" class="nav-link">
-                    <span>▤</span>
-                    Case Sheets
-                </a>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-
-                <div class="doctor-mini-profile">
-
-                    <div class="profile-avatar">DS</div>
-
-                    <div>
-                        <strong>Dr. Sharma</strong>
-                        <span>Doctor</span>
-                    </div>
-
-                </div>
-
-                <button class="logout-button" id="logoutBtn">
-                    ↗ Log out
-                </button>
-
+            <div class="stat-card stat-pending">
+                <span>Pending Review</span>
+                <strong id="pendingCases">0</strong>
             </div>
 
-        </aside>
+            <div class="stat-card stat-reviewed">
+                <span>Verified Cases</span>
+                <strong id="reviewedCases">0</strong>
+            </div>
 
+            <div class="stat-card">
+                <span>Submitted Today</span>
+                <strong id="todayCases">0</strong>
+            </div>
 
-        <!-- MAIN DASHBOARD -->
+        </section>
 
-        <main class="main-content">
+        <!-- SPLIT WORKSPACE -->
+        <section class="workspace-grid">
 
+            <!-- LEFT: PATIENT QUEUE TABLE -->
+            <div class="panel-card">
 
-            <!-- TOP HEADER -->
-
-            <header class="topbar">
-
-                <div>
-                    <p class="breadcrumb">Workspace / Dashboard</p>
-                    <h1>Doctor Dashboard</h1>
+                <div class="panel-top">
+                    <h2>Incoming Case Queue</h2>
+                    <span class="case-count" id="caseCount">0 cases</span>
                 </div>
 
-                <div class="topbar-actions">
-
-                    <button
-                        class="icon-button"
-                        id="notificationBtn"
-                        aria-label="Notifications"
-                        type="button"
-                        disabled
-                        title="Notifications are not available yet"
+                <div class="controls-row">
+                    <input
+                        type="search"
+                        id="patientSearch"
+                        class="search-input"
+                        placeholder="Search by patient name or complaint..."
+                        aria-label="Search patient cases"
                     >
-                        ♧
-                    </button>
 
-                    <div class="topbar-profile">
-
-                        <div class="profile-avatar">DS</div>
-
-                        <div>
-                            <strong>Dr. Sharma</strong>
-                            <span>Medical Practitioner</span>
-                        </div>
-
-                    </div>
-
+                    <select id="caseFilter" class="filter-select" aria-label="Filter cases by status">
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending review</option>
+                        <option value="reviewed">Verified</option>
+                    </select>
                 </div>
 
-            </header>
+                <div class="table-wrap">
+                    <table class="cases-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Chief Complaint</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientTableBody">
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    Loading patient cases...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
+            </div>
 
-            <!-- WELCOME SECTION -->
+            <!-- RIGHT: CASE SHEET INSPECTOR -->
+            <div class="panel-card detail-panel">
 
-            <section class="welcome-section">
+                <div class="panel-top">
+                    <h2>Case Sheet Details</h2>
+                    <span class="inspector-kicker">AI-Structured</span>
+                </div>
 
-                <div>
-                    <p class="welcome-label">YOUR WORKSPACE</p>
-
-                    <h2>Good morning, Doctor!</h2>
-
+                <!-- EMPTY STATE -->
+                <div id="caseEmptyState" class="inspector-empty">
+                    <div class="empty-icon">+</div>
+                    <h3>No case selected</h3>
                     <p>
-                        Here's an overview of your patient cases.
+                        Select any patient row from the queue on the left to review their structured
+                        intake, verify the case sheet, or download a clinical PDF.
                     </p>
                 </div>
 
-            </section>
+                <!-- SELECTED CASE DETAILS -->
+                <div id="caseDetailsContent" class="hidden">
 
-
-            <!-- OVERVIEW CARDS -->
-
-            <section class="overview-grid">
-
-                <article class="overview-card">
-
-                    <div class="overview-icon lavender-icon">♙</div>
-
-                    <p>Total Patients</p>
-
-                    <h3 id="totalPatients">0</h3>
-
-                    <span>Registered patient cases</span>
-
-                </article>
-
-
-                <article class="overview-card">
-
-                    <div class="overview-icon peach-icon">◷</div>
-
-                    <p>Pending Reviews</p>
-
-                    <h3 id="pendingCases">0</h3>
-
-                    <span>Awaiting your review</span>
-
-                </article>
-
-
-                <article class="overview-card">
-
-                    <div class="overview-icon green-icon">✓</div>
-
-                    <p>Reviewed Cases</p>
-
-                    <h3 id="reviewedCases">0</h3>
-
-                    <span>Verified case sheets</span>
-
-                </article>
-
-
-                <article class="overview-card">
-
-                    <div class="overview-icon blue-icon">▤</div>
-
-                    <p>Today's Cases</p>
-
-                    <h3 id="todayCases">0</h3>
-
-                    <span>Cases created today</span>
-
-                </article>
-
-            </section>
-
-
-            <!-- PATIENT WORKSPACE -->
-
-            <section class="patient-workspace" id="patients">
-
-
-                <!-- PATIENT LIST -->
-
-                <div class="patient-list-panel">
-
-                    <div class="panel-heading">
-
+                    <div class="detail-header">
+                        <div class="detail-avatar" id="detailAvatar">P</div>
                         <div>
-                            <h2>Patient Cases</h2>
+                            <h3 id="detailPatientName">Patient Name</h3>
+                            <p id="detailPatientMeta">Age · Gender</p>
+                        </div>
+                    </div>
 
-                            <p>
-                                Manage and review patient records
-                            </p>
+                    <div class="detail-block">
+                        <span>Chief Complaint</span>
+                        <p id="detailComplaint">—</p>
+                    </div>
+
+                    <div class="detail-block">
+                        <span>AI Clinical Summary &amp; Transcript</span>
+                        <p id="detailSummary">—</p>
+                    </div>
+
+                    <div class="detail-two-col">
+                        <div class="detail-block">
+                            <span>Pain / Severity</span>
+                            <p id="detailPain">—</p>
                         </div>
 
-                        <span class="case-count" id="caseCount">
-                            0 cases
-                        </span>
-
+                        <div class="detail-block">
+                            <span>Known Allergies</span>
+                            <p id="detailAllergies">—</p>
+                        </div>
                     </div>
 
-
-                    <!-- SEARCH AND FILTER -->
-
-                    <div class="patient-controls">
-
-                        <input
-                            type="search"
-                            id="patientSearch"
-                            placeholder="Search patients..."
-                            aria-label="Search patients"
-                        >
-
-                        <select
-                            id="caseFilter"
-                            aria-label="Filter patient cases"
-                        >
-                            <option value="all">All cases</option>
-                            <option value="pending">Pending</option>
-                            <option value="reviewed">Reviewed</option>
-                        </select>
-
+                    <div class="detail-block">
+                        <span>Current Medications</span>
+                        <p id="detailMedications">—</p>
                     </div>
 
+                    <div class="detail-actions">
+                        <button type="button" class="primary-btn" id="approveCaseBtn" disabled>
+                            Verify Case Sheet
+                        </button>
 
-                    <!-- PATIENT TABLE -->
-
-                    <div class="patient-table-wrapper">
-
-                        <table class="patient-table">
-
-                            <thead>
-                                <tr>
-                                    <th scope="col">Patient</th>
-                                    <th scope="col">Complaint</th>
-                                    <th scope="col">Status</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="patientTableBody">
-
-                                <tr>
-                                    <td colspan="3" class="empty-state">
-                                        No patient cases available.
-                                    </td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
+                        <button type="button" class="secondary-btn" id="downloadPdfBtn" disabled>
+                            Download PDF
+                        </button>
                     </div>
 
                 </div>
 
+            </div>
 
-                <!-- CASE DETAILS -->
+        </section>
 
-                <aside class="case-details-panel" id="cases">
-
-                    <div class="details-heading">
-
-                        <div>
-                            <h2>Case Details</h2>
-
-                            <p>
-                                Patient information and review
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <!-- EMPTY STATE -->
-
-                    <div class="case-empty-state" id="caseEmptyState">
-
-                        <div class="empty-icon">▤</div>
-
-                        <h3>No case selected</h3>
-
-                        <p>
-                            Select a patient from the list to view their case details.
-                        </p>
-
-                    </div>
-
-
-                    <!-- SELECTED CASE DETAILS -->
-
-                    <div class="case-details-content hidden" id="caseDetailsContent">
-
-                        <div class="selected-patient">
-
-                            <div class="selected-avatar" id="detailAvatar">
-                                P
-                            </div>
-
-                            <div>
-                                <h3 id="detailPatientName">
-                                    Patient Name
-                                </h3>
-
-                                <p id="detailPatientMeta">
-                                    Patient information
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="detail-section">
-
-                            <h4>Chief Complaint</h4>
-
-                            <p id="detailComplaint">—</p>
-
-                        </div>
-
-
-                        <div class="detail-section">
-
-                            <h4>AI Case Summary</h4>
-
-                            <p id="detailSummary">
-                                No summary available.
-                            </p>
-
-                        </div>
-
-
-                        <div class="detail-section">
-
-                            <h4>Pain Assessment</h4>
-
-                            <p id="detailPain">—</p>
-
-                        </div>
-
-
-                        <div class="detail-section">
-
-                            <h4>Current Medications</h4>
-
-                            <p id="detailMedications">—</p>
-
-                        </div>
-
-
-                        <div class="detail-section">
-
-                            <h4>Allergies</h4>
-
-                            <p id="detailAllergies">—</p>
-
-                        </div>
-
-
-                        <!-- CASE ACTIONS -->
-
-                        <div class="case-actions">
-
-                            <button
-                                class="download-button"
-                                id="downloadPdfBtn"
-                                type="button"
-                                disabled
-                            >
-                                Download PDF
-                            </button>
-
-                            <button
-                                class="approve-button"
-                                id="approveCaseBtn"
-                                type="button"
-                                disabled
-                            >
-                                Verify Case Sheet
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </aside>
-
-            </section>
-
-
-            <!-- FOOTER -->
-
-            <footer class="dashboard-footer">
-                MediKiosk · Doctor Portal
-            </footer>
-
-        </main>
-
-    </div>
-
+    </main>
 
     <script src="js/doctor.js"></script>
 

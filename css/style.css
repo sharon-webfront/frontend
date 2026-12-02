@@ -1,333 +1,357 @@
+/* =====================================
+   MediKiosk - Floating Welcome Page
+   Palette: #E43D12, #D6536D, #FFA2B6, #EFB11D, #EBE9E1
+   Fonts: Editorial Today Serif & Boldonse
+===================================== */
 
-/* =================================
-   MediKiosk - Patient Welcome Page
-   Lemon & Olive Theme
-================================= */
+@font-face {
+    font-family: "Editorial Today Serif";
+    src: local("Editorial Today Serif"), local("Editorial Today"),
+         url("../assets/fonts/EditorialTodaySerif-Regular.woff2") format("woff2"),
+         url("../assets/fonts/EditorialTodaySerif-Regular.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
 
-/* 1. COLOR PALETTE */
+@font-face {
+    font-family: "Boldonse";
+    src: local("Boldonse"),
+         url("../assets/fonts/Boldonse-Regular.woff2") format("woff2"),
+         url("../assets/fonts/Boldonse-Regular.ttf") format("truetype");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
 
 :root {
-    --lemon: #FFFF66;
-    --golden-yellow: #FFE566;
-    --muted-olive: #D6D58B;
-    --olive: #B3B347;
-    --deep-olive: #4F5540;
+    --vermilion-red: #E43D12;
+    --rose-coral: #D6536D;
+    --blush-pink: #FFA2B6;
+    --marigold-gold: #EFB11D;
+    --stone-cream: #EBE9E1;
 
-    --background: #FFFDF2;
-    --white: #FFFFFF;
+    --card-surface: #FCFBF7;
+    --ink-dark: #231614;
+    --ink-muted: #5A4542;
+    --border-soft: rgba(228, 61, 18, 0.16);
+
+    --font-editorial: "Editorial Today Serif", "Cormorant Garamond", Georgia, serif;
+    --font-boldonse: "Boldonse", "Anton", "DM Sans", sans-serif;
+    --font-body: "DM Sans", sans-serif;
 }
-
-
-/* 2. GENERAL RESET */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
-
-
-/* 3. BODY */
 
 body {
     min-height: 100vh;
-    background: var(--background);
-    color: var(--deep-olive);
-    font-family: 'DM Sans', sans-serif;
+    background-color: var(--stone-cream);
+    color: var(--ink-dark);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
 }
 
+/* Soft floating ambient shapes behind the floating card */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 0;
+}
 
-/* 4. HEADER */
+body::before {
+    width: 340px;
+    height: 340px;
+    top: -90px;
+    right: -70px;
+    background: radial-gradient(circle, rgba(255, 162, 182, 0.55) 0%, rgba(255, 162, 182, 0) 70%);
+}
 
-.welcome-header {
+body::after {
+    width: 300px;
+    height: 300px;
+    bottom: -90px;
+    left: -70px;
+    background: radial-gradient(circle, rgba(239, 177, 29, 0.35) 0%, rgba(239, 177, 29, 0) 70%);
+}
+
+/* FLOATING OUTER SHELL */
+.floating-page-shell {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    padding: 22px 7%;
+    max-width: 1120px;
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 28px;
+    padding: 28px 36px 40px;
+    box-shadow:
+        0 26px 60px rgba(35, 22, 20, 0.11),
+        0 6px 18px rgba(214, 83, 109, 0.08);
+}
 
+/* HEADER */
+.welcome-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    background: var(--background);
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(35, 22, 20, 0.09);
 }
-
-
-/* Branding */
 
 .branding {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
 }
 
 .brand-logo {
-    width: 48px;
-    height: 48px;
-
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background-color: var(--vermilion-red);
+    color: var(--stone-cream);
+    font-family: var(--font-boldonse);
+    font-size: 20px;
+    letter-spacing: 0.02em;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: var(--olive);
-    color: var(--white);
-
-    border-radius: 14px;
-
-    font-family: 'Manrope', sans-serif;
-    font-size: 25px;
-    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(228, 61, 18, 0.25);
 }
 
 .brand-name h2 {
-    color: var(--deep-olive);
-    font-family: 'Manrope', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
+    font-family: var(--font-editorial);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink-dark);
 }
 
 .brand-name p {
-    margin-top: 3px;
-    color: #77784D;
     font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--rose-coral);
+    margin-top: 2px;
 }
 
-
-/* 5. LANGUAGE SELECTOR */
-
+/* LANGUAGE SELECTOR */
 .language-selector {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 5px;
-
+    gap: 6px;
     padding: 5px;
-
-    background: #F1EFD9;
-    border-radius: 30px;
+    border-radius: 999px;
+    background-color: var(--stone-cream);
+    border: 1px solid rgba(35, 22, 20, 0.1);
 }
 
 .language-btn {
-    padding: 9px 17px;
-
     border: none;
-    border-radius: 25px;
-
     background: transparent;
-    color: var(--deep-olive);
-
-    font-family: inherit;
+    color: var(--ink-muted);
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 600;
-
+    padding: 7px 15px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.language-btn.active {
-    background: var(--golden-yellow);
-    color: var(--deep-olive);
+    transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .language-btn:hover {
-    background: var(--muted-olive);
+    color: var(--ink-dark);
 }
 
+.language-btn.active {
+    background-color: var(--marigold-gold);
+    color: var(--ink-dark);
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(239, 177, 29, 0.35);
+}
 
-/* 6. MAIN WELCOME SECTION */
-
+/* FLOATING MAIN GRID */
 .welcome-container {
-    min-height: 78vh;
-
-    display: flex;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
     align-items: center;
-    justify-content: space-between;
-
-    gap: 55px;
-    padding: 45px 7%;
 }
-
-
-/* 7. WELCOME CONTENT */
 
 .welcome-content {
-    flex: 1;
-    max-width: 550px;
+    padding: 8px 4px;
+}
+
+.editorial-tag {
+    display: inline-block;
+    font-family: var(--font-boldonse);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vermilion-red);
+    background-color: rgba(255, 162, 182, 0.28);
+    border: 1px solid rgba(214, 83, 109, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
 }
 
 .welcome-content h1 {
-    margin-bottom: 23px;
-
-    color: var(--deep-olive);
-
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(38px, 5vw, 58px);
-    font-weight: 800;
-    line-height: 1.15;
+    font-family: var(--font-editorial);
+    font-size: clamp(40px, 4.8vw, 58px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    color: var(--ink-dark);
+    margin-bottom: 18px;
 }
 
 .welcome-content p {
-    max-width: 480px;
-
-    margin-bottom: 32px;
-
-    color: #747653;
-
-    font-size: 16px;
-    line-height: 1.8;
+    font-family: var(--font-editorial);
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    max-width: 490px;
+    margin-bottom: 28px;
 }
 
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
 
-/* 8. CONTINUE BUTTON */
-
+/* PRIMARY CTA BUTTON */
 #continueBtn {
-    padding: 15px 28px;
-
     border: none;
-    border-radius: 12px;
-
-    background: var(--golden-yellow);
-    color: var(--deep-olive);
-
-    font-family: inherit;
+    background-color: var(--vermilion-red);
+    color: var(--stone-cream);
+    font-family: var(--font-boldonse);
     font-size: 15px;
-    font-weight: 700;
-
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 15px 28px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: 0.25s ease;
+    box-shadow: 0 12px 24px rgba(228, 61, 18, 0.28);
+    transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 #continueBtn:hover {
-    background: var(--olive);
-    color: var(--white);
+    background-color: var(--rose-coral);
     transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(214, 83, 109, 0.32);
 }
 
+#continueBtn:active {
+    transform: translateY(0);
+}
 
-/* 9. ILLUSTRATION */
-
+/* DEDICATED ILLUSTRATION SLOT */
 .welcome-illustration {
-    flex: 1;
-    min-width: 0;
-    min-height: 400px;
-
     display: flex;
-    align-items: center;
     justify-content: center;
+}
 
-    padding: 20px;
-
-    background: var(--muted-olive);
-    border-radius: 45% 45% 35% 35%;
+.illustration-frame {
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 4 / 3;
+    border-radius: 22px;
+    padding: 10px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 162, 182, 0.45) 0%,
+        rgba(239, 177, 29, 0.32) 55%,
+        rgba(228, 61, 18, 0.22) 100%
+    );
+    border: 1px solid rgba(214, 83, 109, 0.28);
+    box-shadow: 0 18px 36px rgba(35, 22, 20, 0.1);
 }
 
 .welcome-image {
-    display: block;
-
     width: 100%;
-    max-width: 540px;
-    height: auto;
-
-    object-fit: contain;
-    border-radius: 20px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    background-color: var(--stone-cream);
 }
 
-
-/* 10. FOCUS ACCESSIBILITY */
-
-button:focus-visible {
-    outline: 3px solid var(--deep-olive);
-    outline-offset: 4px;
+.illustration-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    background-color: var(--stone-cream);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-muted);
 }
 
+.placeholder-badge {
+    font-family: var(--font-boldonse);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--vermilion-red);
+    background-color: rgba(255, 162, 182, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
 
-/* 11. TABLET RESPONSIVENESS */
-
+/* RESPONSIVE */
 @media (max-width: 900px) {
-
-    .welcome-container {
-        gap: 30px;
-        padding: 40px 5%;
+    body {
+        padding: 16px 12px;
     }
 
-    .welcome-content h1 {
-        font-size: 42px;
-    }
-
-    .welcome-illustration {
-        min-height: 320px;
-        padding: 15px;
-    }
-
-}
-
-
-/* 12. MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-    .welcome-header {
-        padding: 18px 5%;
-        gap: 12px;
-    }
-
-    .brand-logo {
-        width: 40px;
-        height: 40px;
-        font-size: 21px;
-    }
-
-    .brand-name h2 {
-        font-size: 18px;
-    }
-
-    .brand-name p {
-        font-size: 10px;
-    }
-
-    .language-selector {
-        gap: 2px;
-        padding: 3px;
-    }
-
-    .language-btn {
-        padding: 8px 10px;
-        font-size: 11px;
+    .floating-page-shell {
+        padding: 22px 20px 28px;
+        border-radius: 22px;
     }
 
     .welcome-container {
-        min-height: auto;
-
-        flex-direction: column;
-        text-align: center;
-
-        gap: 30px;
-        padding: 45px 6%;
-    }
-
-    .welcome-content {
-        width: 100%;
-    }
-
-    .welcome-content h1 {
-        font-size: 36px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 24px;
     }
 
     .welcome-content p {
-        font-size: 14px;
+        font-size: 18px;
+    }
+
+    .illustration-frame {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    .welcome-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     #continueBtn {
         width: 100%;
+        text-align: center;
     }
-
-    .welcome-illustration {
-        width: 100%;
-        min-height: 230px;
-        padding: 15px;
-
-        border-radius: 30px;
-    }
-
-    .welcome-image {
-        max-width: 340px;
-    }
-
 }

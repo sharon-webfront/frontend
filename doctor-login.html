@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediKiosk | Doctor Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Geometric fallbacks if local MONTECH V.02 / Lenia Sans files are not loaded -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/doctor-login.css">
+</head>
+
+<body>
+
+    <div class="doctor-split-page">
+
+        <!-- LEFT WELCOMING PANEL -->
+        <section class="welcome-panel">
+
+            <div class="welcome-top">
+                <a href="index.html" class="brand-mark">
+                    <span class="brand-badge">M</span>
+                    <span class="brand-name">MediKiosk</span>
+                </a>
+
+                <span class="portal-pill">Clinician Portal</span>
+            </div>
+
+            <div class="welcome-body">
+                <span class="welcome-kicker">MEDICAL REVIEW WORKSPACE</span>
+
+                <h1>Welcome back, Doctor.</h1>
+
+                <p class="welcome-subtitle">
+                    Review structured patient intakes, verify AI-extracted clinical summaries,
+                    and export ready-to-sign case sheets in seconds.
+                </p>
+
+                <!-- DEDICATED ILLUSTRATION / IMAGE SLOT -->
+                <div class="illustration-frame">
+                    <img
+                        src="assets/doctor-welcome.png"
+                        alt="Clinician reviewing patient case sheet"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div class="illustration-placeholder" style="display: none;">
+                        <span class="placeholder-icon">+</span>
+                        <span>Place illustration at <strong>assets/doctor-welcome.png</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                <span class="feature-chip">Structured Case Sheets</span>
+                <span class="feature-chip">One-Click Verification</span>
+                <span class="feature-chip">PDF Export</span>
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIGN-IN PANEL -->
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <div class="login-header">
+                    <p class="login-eyebrow">AUTHORIZED ACCESS</p>
+                    <h2>Doctor Sign In</h2>
+                    <p class="login-description">
+                        Enter your clinician credentials to open the review workspace.
+                    </p>
+                </div>
+
+                <form class="login-form" id="doctorLoginForm">
+
+                    <div class="input-group">
+                        <label for="doctorUsername">Doctor Username</label>
+                        <input
+                            type="text"
+                            id="doctorUsername"
+                            placeholder="e.g. dr.sharma"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="doctorPassword">Password</label>
+                        <input
+                            type="password"
+                            id="doctorPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <p class="form-message" id="doctorLoginMessage" aria-live="polite"></p>
+
+                    <button type="submit" class="pill-submit-btn" id="doctorLoginSubmit">
+                        Sign in to Dashboard →
+                    </button>
+
+                </form>
+
+                <div class="login-card-footer">
+                    <span>Not a clinician?</span>
+                    <a href="patient.html" class="patient-switch-pill">Patient Portal</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="js/doctor-login.js"></script>
+
+</body>
+</html>

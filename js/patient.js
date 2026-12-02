@@ -1,272 +1,230 @@
-
 /* =====================================
-   MediKiosk - Patient Account Functions
-   Language Switching + Form Tabs
+   MediKiosk - Patient Login & Register
+   Backend Connected (Port 5000)
 ===================================== */
 
-// 1. GET PAGE ELEMENTS
+const API_URL = "http://127.0.0.1:5000/api";
+
+const patientTranslations = {
+    en: {
+        pageTitle: "MediKiosk | Patient Portal",
+        visualHeading: "Your health journey begins here.",
+        visualDescription: "Sign in or create your patient account to prepare your medical details before your consultation.",
+        loginTitle: "Welcome back",
+        loginSubtitle: "Sign in to continue to your patient dashboard.",
+        registerTitle: "Create an account",
+        registerSubtitle: "Register as a patient to start your consultation.",
+        loginTab: "Log in",
+        registerTab: "Register",
+        username: "Username",
+        password: "Password",
+        confirmPassword: "Confirm password",
+        loginUserPlaceholder: "Enter your username",
+        loginPassPlaceholder: "Enter your password",
+        regUserPlaceholder: "Choose a username",
+        regPassPlaceholder: "Create a password",
+        confirmPassPlaceholder: "Re-enter your password",
+        loginBtn: "Log in",
+        loggingIn: "Logging in...",
+        registerBtn: "Create patient account",
+        creatingAccount: "Creating account...",
+        passwordMismatch: "Passwords do not match.",
+        notPatientAccount: "This account is registered as a doctor. Please use the Doctor Portal link below.",
+        registerSuccess: "Account created! Please log in with your new credentials."
+    },
+    kn: {
+        pageTitle: "MediKiosk | ರೋಗಿಗಳ ಪೋರ್ಟಲ್",
+        visualHeading: "ನಿಮ್ಮ ಆರೋಗ್ಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+        visualDescription: "ಸಮಾಲೋಚನೆಗೆ ಮೊದಲು ನಿಮ್ಮ ವೈದ್ಯಕೀಯ ವಿವರಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಖಾತೆಯನ್ನು ರಚಿಸಿ.",
+        loginTitle: "ಮತ್ತೆ ಸುಸ್ವಾಗತ",
+        loginSubtitle: "ನಿಮ್ಮ ರೋಗಿಗಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಮುಂದುವರಿಯಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+        registerTitle: "ಖಾತೆಯನ್ನು ರಚಿಸಿ",
+        registerSubtitle: "ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಲು ರೋಗಿಯಾಗಿ ನೋಂದಾಯಿಸಿ.",
+        loginTab: "ಲಾಗಿನ್",
+        registerTab: "ನೋಂದಣಿ",
+        username: "ಬಳಕೆದಾರ ಹೆಸರು",
+        password: "ಪಾಸ್‌ವರ್ಡ್",
+        confirmPassword: "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+        loginUserPlaceholder: "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        loginPassPlaceholder: "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+        regUserPlaceholder: "ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        regPassPlaceholder: "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+        confirmPassPlaceholder: "ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ",
+        loginBtn: "ಲಾಗಿನ್",
+        loggingIn: "ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ...",
+        registerBtn: "ರೋಗಿ ಖಾತೆ ರಚಿಸಿ",
+        creatingAccount: "ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ...",
+        passwordMismatch: "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.",
+        notPatientAccount: "ಈ ಖಾತೆಯು ವೈದ್ಯರ ಖಾತೆಯಾಗಿದೆ. ಕೆಳಗಿನ ವೈದ್ಯರ ಪೋರ್ಟಲ್ ಬಳಸಿ.",
+        registerSuccess: "ಖಾತೆ ರಚಿಸಲಾಗಿದೆ! ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ."
+    }
+};
+
+let currentLang = sessionStorage.getItem("medikiosk_language") || "en";
+if (!patientTranslations[currentLang]) currentLang = "en";
 
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
-
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
-
-const formHeading = document.getElementById("formHeading");
-const formDescription = document.getElementById("formDescription");
-
-const languageButtons = document.querySelectorAll(".language-btn");
-const pageRoot = document.getElementById("pageRoot");
-
 const loginMessage = document.getElementById("loginMessage");
 const registerMessage = document.getElementById("registerMessage");
+const loginSubmit = document.getElementById("loginSubmit");
+const registerSubmit = document.getElementById("registerSubmit");
 
+let activeMode = "login";
 
-// 2. TRANSLATIONS
+function applyTranslations() {
+    const t = patientTranslations[currentLang];
+    document.documentElement.lang = currentLang;
+    document.title = t.pageTitle;
 
-const translations = {
+    document.getElementById("visualHeading").textContent = t.visualHeading;
+    document.getElementById("visualDescription").textContent = t.visualDescription;
+    loginTab.textContent = t.loginTab;
+    registerTab.textContent = t.registerTab;
 
-    en: {
-        visualHeading: "Your health matters.",
-        visualDescription:
-            "A simpler way to share your health story and keep your doctor informed.",
+    document.getElementById("loginUsernameLabel").textContent = t.username;
+    document.getElementById("loginPasswordLabel").textContent = t.password;
+    document.getElementById("loginUsername").placeholder = t.loginUserPlaceholder;
+    document.getElementById("loginPassword").placeholder = t.loginPassPlaceholder;
+    loginSubmit.textContent = t.loginBtn;
 
-        welcomeHeading: "Welcome back",
-        welcomeDescription:
-            "Sign in to continue to your patient account.",
+    document.getElementById("registerUsernameLabel").textContent = t.username;
+    document.getElementById("registerPasswordLabel").textContent = t.password;
+    document.getElementById("confirmPasswordLabel").textContent = t.confirmPassword;
+    document.getElementById("registerUsername").placeholder = t.regUserPlaceholder;
+    document.getElementById("registerPassword").placeholder = t.regPassPlaceholder;
+    document.getElementById("confirmPassword").placeholder = t.confirmPassPlaceholder;
+    registerSubmit.textContent = t.registerBtn;
 
-        registerHeading: "Create your account",
-        registerDescription:
-            "Register to get started with MediKiosk.",
-
-        login: "Login",
-        register: "Register",
-        username: "Username",
-        password: "Password",
-
-        enterUsername: "Enter your username",
-        enterPassword: "Enter your password",
-        chooseUsername: "Choose a username",
-        createPassword: "Create a password",
-
-        createAccount: "Create Account",
-
-        footer:
-            "Your health information deserves care and privacy.",
-
-        loginNotice:
-            "Patient login will be enabled during backend integration.",
-
-        registerNotice:
-            "Patient registration will be enabled during backend integration."
-    },
-
-    kn: {
-        visualHeading: "ನಿಮ್ಮ ಆರೋಗ್ಯ ಮುಖ್ಯ.",
-        visualDescription:
-            "ನಿಮ್ಮ ಆರೋಗ್ಯದ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಮತ್ತು ನಿಮ್ಮ ವೈದ್ಯರಿಗೆ ತಿಳಿಸಲು ಸುಲಭವಾದ ವಿಧಾನ.",
-
-        welcomeHeading: "ಮತ್ತೆ ಸ್ವಾಗತ",
-        welcomeDescription:
-            "ನಿಮ್ಮ ರೋಗಿಯ ಖಾತೆಯನ್ನು ಮುಂದುವರಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ.",
-
-        registerHeading: "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
-        registerDescription:
-            "MediKiosk ಪ್ರಾರಂಭಿಸಲು ನೋಂದಾಯಿಸಿ.",
-
-        login: "ಲಾಗಿನ್",
-        register: "ನೋಂದಣಿ",
-        username: "ಬಳಕೆದಾರ ಹೆಸರು",
-        password: "ಪಾಸ್‌ವರ್ಡ್",
-
-        enterUsername: "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
-        enterPassword: "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
-        chooseUsername: "ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-        createPassword: "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
-
-        createAccount: "ಖಾತೆ ರಚಿಸಿ",
-
-        footer:
-            "ನಿಮ್ಮ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ಕಾಳಜಿ ಮತ್ತು ಗೌಪ್ಯತೆಯಿಂದ ನೋಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.",
-
-        loginNotice:
-            "ಬ್ಯಾಕೆಂಡ್ ಸಂಪರ್ಕಿಸಿದ ನಂತರ ರೋಗಿಯ ಲಾಗಿನ್ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ.",
-
-        registerNotice:
-            "ಬ್ಯಾಕೆಂಡ್ ಸಂಪರ್ಕಿಸಿದ ನಂತರ ರೋಗಿಯ ನೋಂದಣಿ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ."
-    }
-
-};
-
-
-// 3. CURRENT PAGE STATE
-
-let currentLanguage = "en";
-let currentForm = "login";
-
-
-// 4. UPDATE FORM HEADING
-
-function updateFormHeading() {
-
-    const text = translations[currentLanguage];
-
-    if (currentForm === "login") {
-        formHeading.textContent = text.welcomeHeading;
-        formDescription.textContent = text.welcomeDescription;
+    if (activeMode === "login") {
+        document.getElementById("accountTitle").textContent = t.loginTitle;
+        document.getElementById("accountSubtitle").textContent = t.loginSubtitle;
     } else {
-        formHeading.textContent = text.registerHeading;
-        formDescription.textContent = text.registerDescription;
+        document.getElementById("accountTitle").textContent = t.registerTitle;
+        document.getElementById("accountSubtitle").textContent = t.registerSubtitle;
     }
 
+    document.querySelectorAll(".language-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+    });
 }
 
+document.querySelectorAll(".language-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        sessionStorage.setItem("medikiosk_language", currentLang);
+        applyTranslations();
+    });
+});
 
-// 5. CHANGE PAGE LANGUAGE
+loginTab.addEventListener("click", () => {
+    activeMode = "login";
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+    loginForm.classList.remove("hidden");
+    registerForm.classList.add("hidden");
+    loginMessage.textContent = "";
+    applyTranslations();
+});
 
-function changeLanguage(language) {
+registerTab.addEventListener("click", () => {
+    activeMode = "register";
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+    registerForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+    registerMessage.textContent = "";
+    applyTranslations();
+});
 
-    if (!translations[language]) {
+loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const t = patientTranslations[currentLang];
+    loginMessage.textContent = "";
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = t.loggingIn;
+
+    try {
+        const response = await fetch(`${API_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || data.message || "Login failed.");
+        }
+
+        if (data.role !== "patient") {
+            throw new Error(t.notPatientAccount);
+        }
+
+        sessionStorage.setItem("medikiosk_token", data.token);
+        sessionStorage.setItem("medikiosk_role", data.role);
+        sessionStorage.setItem("medikiosk_user_id", String(data.user_id || ""));
+        sessionStorage.setItem("medikiosk_username", username);
+
+        window.location.href = "dashboard.html";
+    } catch (error) {
+        loginMessage.style.color = "#E43D12";
+        loginMessage.textContent = error.message;
+    } finally {
+        loginSubmit.disabled = false;
+        loginSubmit.textContent = t.loginBtn;
+    }
+});
+
+registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const t = patientTranslations[currentLang];
+    registerMessage.textContent = "";
+
+    const username = document.getElementById("registerUsername").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        registerMessage.style.color = "#E43D12";
+        registerMessage.textContent = t.passwordMismatch;
         return;
     }
 
-    currentLanguage = language;
+    registerSubmit.disabled = true;
+    registerSubmit.textContent = t.creatingAccount;
 
-    const text = translations[language];
+    try {
+        const response = await fetch(`${API_URL}/auth/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, role: "patient" })
+        });
 
-    pageRoot.lang = language;
+        const data = await response.json();
 
-    document.getElementById("visualHeading").textContent =
-        text.visualHeading;
-
-    document.getElementById("visualDescription").textContent =
-        text.visualDescription;
-
-    document.querySelectorAll("[data-translate]").forEach(function (element) {
-
-        const key = element.dataset.translate;
-
-        if (text[key]) {
-            element.textContent = text[key];
+        if (!response.ok) {
+            throw new Error(data.error || data.message || "Registration failed.");
         }
 
-    });
-
-    document.querySelectorAll("[data-placeholder]").forEach(function (element) {
-
-        const key = element.dataset.placeholder;
-
-        if (text[key]) {
-            element.placeholder = text[key];
-        }
-
-    });
-
-    updateFormHeading();
-
-    document.getElementById("accountFooter").textContent =
-        text.footer;
-
-    // Update existing temporary messages too
-    if (loginMessage.textContent) {
-        loginMessage.textContent = text.loginNotice;
+        registerForm.reset();
+        loginTab.click();
+        loginMessage.style.color = "#2D6A4F";
+        loginMessage.textContent = t.registerSuccess;
+        document.getElementById("loginUsername").value = username;
+    } catch (error) {
+        registerMessage.style.color = "#E43D12";
+        registerMessage.textContent = error.message;
+    } finally {
+        registerSubmit.disabled = false;
+        registerSubmit.textContent = t.registerBtn;
     }
-
-    if (registerMessage.textContent) {
-        registerMessage.textContent = text.registerNotice;
-    }
-
-    languageButtons.forEach(function (button) {
-
-        button.classList.toggle(
-            "active",
-            button.dataset.lang === language
-        );
-
-    });
-
-    sessionStorage.setItem("medikiosk_language", language);
-
-}
-
-
-// 6. SWITCH TO LOGIN
-
-loginTab.addEventListener("click", function () {
-
-    currentForm = "login";
-
-    loginForm.classList.remove("hidden");
-    registerForm.classList.add("hidden");
-
-    loginTab.classList.add("active");
-    registerTab.classList.remove("active");
-
-    loginMessage.textContent = "";
-
-    updateFormHeading();
-
 });
 
-
-// 7. SWITCH TO REGISTRATION
-
-registerTab.addEventListener("click", function () {
-
-    currentForm = "register";
-
-    registerForm.classList.remove("hidden");
-    loginForm.classList.add("hidden");
-
-    registerTab.classList.add("active");
-    loginTab.classList.remove("active");
-
-    registerMessage.textContent = "";
-
-    updateFormHeading();
-
-});
-
-
-// 8. LANGUAGE BUTTON EVENTS
-
-languageButtons.forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        changeLanguage(button.dataset.lang);
-
-    });
-
-});
-
-
-// 9. TEMPORARY FORM SUBMISSION HANDLING
-// Actual authentication will be connected with Member 1's backend.
-
-loginForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    loginMessage.textContent =
-        translations[currentLanguage].loginNotice;
-
-});
-
-registerForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    registerMessage.textContent =
-        translations[currentLanguage].registerNotice;
-
-});
-
-
-// 10. INITIAL PAGE SETUP
-
-const savedLanguage =
-    sessionStorage.getItem("medikiosk_language") || "en";
-
-changeLanguage(savedLanguage);
-
+applyTranslations();

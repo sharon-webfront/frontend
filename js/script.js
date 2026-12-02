@@ -1,134 +1,61 @@
+/* =====================================
+   MediKiosk - Patient Welcome Script
+===================================== */
 
-/* =================================
-   MediKiosk - Patient Welcome Page
-================================= */
-
-// =================================
-// 1. GET PAGE ELEMENTS
-// =================================
-
-const continueBtn = document.getElementById("continueBtn");
-
-const languageButtons =
-    document.querySelectorAll(".language-btn");
-
-const pageRoot = document.getElementById("pageRoot");
-
-
-// =================================
-// 2. ENGLISH AND KANNADA TRANSLATIONS
-// =================================
-
-const translations = {
-
+const welcomeCopy = {
     en: {
+        title: "MediKiosk | Patient Portal",
         portalName: "Patient Care Portal",
-
         heading: "Your health story starts here.",
-
-        description:
-            "Share how you feel, and let MediKiosk help organize your health information for your doctor.",
-
-        continue: "Continue as Patient"
+        description: "Share how you feel, and let MediKiosk help organize your health information for your doctor.",
+        continueBtn: "Continue as Patient"
     },
-
     kn: {
-        portalName: "ರೋಗಿಗಳ ಆರೈಕೆ ಪೋರ್ಟಲ್",
-
-        heading: "ನಿಮ್ಮ ಆರೋಗ್ಯದ ಕಥೆ ಇಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
-
-        description:
-            "ನಿಮಗೆ ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ ಎಂಬುದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ನಿಮ್ಮ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ವೈದ್ಯರಿಗೆ ತಿಳಿಸಲು MediKiosk ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
-
-        continue: "ರೋಗಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ"
+        title: "MediKiosk | ರೋಗಿಗಳ ಪೋರ್ಟಲ್",
+        portalName: "ರೋಗಿ ಆರೈಕೆ ಪೋರ್ಟಲ್",
+        heading: "ನಿಮ್ಮ ಆರೋಗ್ಯ ಕಥೆ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+        description: "ನಿಮಗೆ ಹೇಗನಿಸುತ್ತಿದೆ ಎಂಬುದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ; ನಿಮ್ಮ ವೈದ್ಯರಿಗಾಗಿ ಆರೋಗ್ಯ ವಿವರಗಳನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ಸಿದ್ಧಪಡಿಸಲು MediKiosk ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+        continueBtn: "ರೋಗಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ"
     }
-
 };
 
+const pageRoot = document.getElementById("pageRoot");
+const portalNameEl = document.getElementById("portalName");
+const welcomeHeadingEl = document.getElementById("welcomeHeading");
+const welcomeDescriptionEl = document.getElementById("welcomeDescription");
+const continueBtnEl = document.getElementById("continueBtn");
+const langButtons = document.querySelectorAll(".language-btn");
 
-// =================================
-// 3. CHANGE PAGE LANGUAGE
-// =================================
+let activeLang = sessionStorage.getItem("medikiosk_language") || "en";
+if (!welcomeCopy[activeLang]) activeLang = "en";
 
-function changeWelcomeLanguage(language) {
+function applyWelcomeLanguage(lang) {
+    const data = welcomeCopy[lang] || welcomeCopy.en;
+    activeLang = welcomeCopy[lang] ? lang : "en";
+    sessionStorage.setItem("medikiosk_language", activeLang);
 
-    const text = translations[language];
+    if (pageRoot) pageRoot.setAttribute("lang", activeLang);
+    document.title = data.title;
+    if (portalNameEl) portalNameEl.textContent = data.portalName;
+    if (welcomeHeadingEl) welcomeHeadingEl.textContent = data.heading;
+    if (welcomeDescriptionEl) welcomeDescriptionEl.textContent = data.description;
+    if (continueBtnEl) continueBtnEl.textContent = data.continueBtn;
 
-    if (!text) {
-        return;
-    }
-
-    pageRoot.lang = language;
-
-    document.getElementById("portalName").textContent =
-        text.portalName;
-
-    document.getElementById("welcomeHeading").textContent =
-        text.heading;
-
-    document.getElementById("welcomeDescription").textContent =
-        text.description;
-
-    continueBtn.textContent = text.continue;
-
-
-    // Highlight selected language
-
-    languageButtons.forEach(function (button) {
-
-        button.classList.toggle(
-            "active",
-            button.dataset.lang === language
-        );
-
+    langButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === activeLang);
     });
-
-
-    // Save language preference
-
-    sessionStorage.setItem(
-        "medikiosk_language",
-        language
-    );
-
 }
 
-
-// =================================
-// 4. LANGUAGE BUTTON EVENTS
-// =================================
-
-languageButtons.forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        changeWelcomeLanguage(button.dataset.lang);
-
+langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        applyWelcomeLanguage(btn.dataset.lang);
     });
-
 });
 
-
-// =================================
-// 5. CONTINUE TO PATIENT LOGIN
-// =================================
-
-if (continueBtn) {
-
-    continueBtn.addEventListener("click", function () {
-
+if (continueBtnEl) {
+    continueBtnEl.addEventListener("click", () => {
         window.location.href = "patient.html";
-
     });
-
 }
 
-
-// =================================
-// 6. INITIAL PAGE LANGUAGE
-// =================================
-
-const savedLanguage =
-    sessionStorage.getItem("medikiosk_language") || "en";
-
-changeWelcomeLanguage(savedLanguage);
+applyWelcomeLanguage(activeLang);

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="css/consultation.css">
@@ -61,7 +61,7 @@
                 <h1>Let's understand your health.</h1>
 
                 <p class="heading-description">
-                    Complete your details and share your health concerns.
+                    Complete your basic details and have a guided conversation with our AI assistant.
                 </p>
             </div>
 
@@ -74,7 +74,7 @@
 
         <!-- PROGRESS INDICATOR -->
 
-        <section class="progress-section">
+        <section class="progress-section" aria-label="Consultation progress">
 
             <div class="progress-step active" id="progress1">
                 <span>1</span>
@@ -98,9 +98,9 @@
         </section>
 
 
-        <!-- STEP 1: PATIENT DETAILS -->
+        <!-- STEP 1: FOCUSED CENTERED BASIC PATIENT PROFILE -->
 
-        <section class="stage active" id="detailsStage">
+        <section class="stage focused-stage active" id="detailsStage">
 
             <div class="section-heading">
 
@@ -109,7 +109,7 @@
                 <h2>Basic patient information</h2>
 
                 <p>
-                    Please provide a few details before beginning your consultation.
+                    Enter your basic profile details first. In the next step, our AI assistant will ask you about your symptoms step by step.
                 </p>
 
             </div>
@@ -118,9 +118,7 @@
             <form id="patientDetailsForm" class="details-card">
 
                 <div class="form-group">
-
                     <label for="patientName">Full name</label>
-
                     <input
                         type="text"
                         id="patientName"
@@ -129,18 +127,12 @@
                         autocomplete="name"
                         required
                     >
-
                 </div>
 
-
                 <div class="form-row">
-
                     <div class="form-group">
-
                         <label>Date of birth</label>
-
                         <div class="dob-row">
-
                             <select id="dobDay" name="dobDay" aria-label="Day" required>
                                 <option value="">Day</option>
                             </select>
@@ -152,72 +144,47 @@
                             <select id="dobYear" name="dobYear" aria-label="Year" required>
                                 <option value="">Year</option>
                             </select>
-
                         </div>
-
                     </div>
 
-
                     <div class="form-group">
-
                         <label>Calculated age</label>
-
                         <div class="age-display" id="calculatedAge" aria-live="polite">
                             Select your date of birth
                         </div>
-
                     </div>
-
                 </div>
 
-
                 <div class="form-group">
-
                     <label for="patientGender">Gender</label>
-
                     <select id="patientGender" name="gender" required>
-
                         <option value="">Select gender</option>
                         <option value="Female">Female</option>
                         <option value="Male">Male</option>
                         <option value="Other">Other</option>
                         <option value="Prefer not to say">Prefer not to say</option>
-
                     </select>
-
                 </div>
 
-
                 <div class="form-group">
-
                     <label for="patientLanguage">
                         Preferred consultation language
                     </label>
-
                     <select id="patientLanguage" name="language" required>
-
                         <option value="en">English</option>
                         <option value="kn">Kannada</option>
-
                     </select>
-
                 </div>
-
 
                 <div class="form-note">
-
                     <span>ⓘ</span>
-
                     <p>
-                        Your information will be used to prepare your patient case sheet.
-                        Saving will be connected to the team backend during integration.
+                        In the next step, the AI assistant will ask follow-up questions about your symptoms, duration, pain level, allergies, and current medications.
                     </p>
-
                 </div>
 
-
                 <button type="submit" class="primary-btn">
-                    Continue to consultation →
+                    Start AI consultation →
                 </button>
 
             </form>
@@ -225,9 +192,9 @@
         </section>
 
 
-        <!-- STEP 2: CONSULTATION -->
+        <!-- STEP 2: WIDE SPLIT AI CONSULTATION STUDIO -->
 
-        <section class="stage" id="interviewStage">
+        <section class="stage studio-stage" id="interviewStage">
 
             <div class="section-heading">
 
@@ -236,14 +203,13 @@
                 <h2>Tell us how you're feeling</h2>
 
                 <p>
-                    Answer the questions during your guided consultation.
+                    Answer each follow-up question by typing or using the microphone button.
                 </p>
 
             </div>
 
 
             <div class="consultation-layout">
-
 
                 <div class="conversation-card">
 
@@ -259,49 +225,32 @@
                     </div>
 
 
-                    <div class="conversation-content">
-
-                        <div class="empty-conversation">
-
-                            <div class="empty-icon">✦</div>
-
-                            <h3>Your consultation will appear here</h3>
-
-                            <p>
-                                The actual questions from the team's AI pipeline
-                                will appear in this space after integration.
-                            </p>
-
-                        </div>
-
-                    </div>
+                    <div class="conversation-content" id="conversationContent" aria-live="polite"></div>
 
 
                     <div class="answer-area">
 
                         <textarea
                             id="patientAnswer"
-                            placeholder="Your text response will be entered here after the interview is connected..."
-                            disabled
+                            placeholder="Describe your symptoms or answer the AI's question..."
                         ></textarea>
 
 
                         <div class="answer-actions">
 
-                            <button class="voice-btn" type="button" disabled>
+                            <button class="voice-btn" id="voiceBtn" type="button">
                                 🎙 Speak
                             </button>
 
-                            <button class="send-btn" type="button" disabled>
+                            <button class="send-btn" id="sendAnswerBtn" type="button">
                                 Send response
                             </button>
 
                         </div>
 
 
-                        <p class="integration-note">
-                            Text submission and voice recording will be activated
-                            when the team's backend and voice services are connected.
+                        <p class="integration-note" id="voiceStatusNote">
+                            Your answers are saved to your consultation session and reviewed by a doctor.
                         </p>
 
                     </div>
@@ -313,18 +262,18 @@
 
                     <div class="sidebar-card">
 
-                        <h3>What may be discussed?</h3>
+                        <h3>What the AI will ask</h3>
 
                         <ul>
                             <li>Your main health concern</li>
                             <li>How long you have experienced it</li>
-                            <li>Pain intensity</li>
-                            <li>Allergies and medications</li>
-                            <li>Other relevant medical history</li>
+                            <li>Pain or symptom severity</li>
+                            <li>Known allergies</li>
+                            <li>Current medications</li>
                         </ul>
 
                         <p class="sidebar-note">
-                            The AI pipeline determines which questions to ask.
+                            The AI pipeline asks follow-up questions until your clinical intake is complete.
                         </p>
 
                     </div>
@@ -335,8 +284,7 @@
                         <h3>Your information</h3>
 
                         <p>
-                            Your responses are intended for your medical case
-                            sheet and doctor review.
+                            Your responses are structured into a medical case sheet for doctor review.
                         </p>
 
                     </div>
@@ -348,12 +296,12 @@
 
             <div class="stage-actions">
 
-                <button class="primary-btn" id="goToReviewBtn" type="button">
-                    Continue to review →
-                </button>
-
                 <button class="secondary-btn" id="backToDetailsBtn" type="button">
                     ← Back to patient details
+                </button>
+
+                <button class="primary-btn" id="goToReviewBtn" type="button">
+                    Continue to review →
                 </button>
 
             </div>
@@ -361,9 +309,9 @@
         </section>
 
 
-        <!-- STEP 3: REVIEW -->
+        <!-- STEP 3: FOCUSED CENTERED REVIEW -->
 
-        <section class="stage" id="reviewStage">
+        <section class="stage focused-stage" id="reviewStage">
 
             <div class="section-heading">
 
@@ -372,14 +320,13 @@
                 <h2>Review your case information</h2>
 
                 <p>
-                    Review the information gathered during your consultation.
+                    Review the information gathered during your consultation before submitting to a doctor.
                 </p>
 
             </div>
 
 
             <div class="review-card">
-
 
                 <div class="review-header">
 
@@ -429,11 +376,7 @@
                 </div>
 
 
-                <div class="review-empty">
-                    The transcript will appear here after the voice and
-                    consultation services are integrated.
-                </div>
-
+                <div class="review-empty" id="reviewTranscript"></div>
 
                 <div class="review-divider"></div>
 
@@ -442,29 +385,30 @@
 
                     <div>
                         <h3>Extracted medical information</h3>
-                        <p>Information processed by the team's AI pipeline</p>
+                        <p>Structured clinical intake fields (missing/uncertain items flagged)</p>
                     </div>
 
                 </div>
 
 
-                <div class="review-empty">
-                    The extracted case information will appear here after
-                    integration. No sample medical information is displayed.
-                </div>
+                <div class="review-empty" id="reviewExtractedInfo"></div>
 
             </div>
 
 
-            <p class="integration-note review-note">
-                Case review and submission will be enabled after the actual
-                interview and case-sheet API flow is connected.
+            <p class="integration-note review-note" id="submitStatusNote">
+                Confirm your details above and submit your case sheet for doctor review.
             </p>
 
+            <div class="stage-actions">
+                <button class="secondary-btn" id="backToInterviewBtn" type="button">
+                    ← Back to consultation
+                </button>
 
-            <button class="secondary-btn" id="backToInterviewBtn" type="button">
-                ← Back to consultation
-            </button>
+                <button class="primary-btn" id="submitCaseSheetBtn" type="button">
+                    Submit case sheet to doctor ✓
+                </button>
+            </div>
 
         </section>
 
@@ -480,8 +424,8 @@
             <h3>Need help?</h3>
 
             <p>
-                Start by entering your basic details. The consultation section
-                will guide you through the next steps once connected.
+                Enter your basic profile details first, answer each AI follow-up question in Step 2,
+                and submit your case sheet on the final review step.
             </p>
 
         </div>
@@ -492,4 +436,5 @@
     <script src="js/consultation.js"></script>
 
 </body>
+
 </html>

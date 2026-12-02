@@ -1,1104 +1,599 @@
+/* =====================================
+   MediKiosk - Doctor Dashboard Styles
+   Palette: White Smoke (#F0F0F0), Bright Red (#E7473C), Midnight Navy (#151B2B)
+   Fonts: MONTECH V.02 & Lenia Sans
+===================================== */
 
-/* =========================================
-   MediKiosk - Doctor Dashboard
-   Coastal Teal Colour Theme
-========================================= */
+@font-face {
+    font-family: "MONTECH V.02";
+    src: local("MONTECH V.02"), local("Montech V.02"),
+         url("../assets/fonts/MONTECH-V02.woff2") format("woff2"),
+         url("../assets/fonts/MONTECH-V02.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
-/* =========================================
-   1. COLOUR VARIABLES
-========================================= */
+@font-face {
+    font-family: "Lenia Sans";
+    src: local("Lenia Sans"),
+         url("../assets/fonts/LeniaSans-Regular.woff2") format("woff2"),
+         url("../assets/fonts/LeniaSans-Regular.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
 
 :root {
-    --aqua: #B8E3E9;
-    --muted-teal: #93B1B5;
-    --teal: #4F7C82;
-    --dark-teal: #0B2E33;
+    --white-smoke: #F0F0F0;
+    --pure-white: #FFFFFF;
+    --bright-red: #E7473C;
+    --crimson-hover: #CC362C;
+    --soft-coral: #FDE4DF;
+    --midnight-navy: #151B2B;
+    --navy-muted: #242E47;
+    --slate-ink: #4A5162;
+    --silver-border: #D9DCE3;
 
-    --background: #F5F8F5;
-    --white: #FFFFFF;
-    --text: #0B2E33;
-    --muted-text: #718487;
-    --border: #E1EBE9;
+    --reviewed-bg: #E6F4EC;
+    --reviewed-ink: #166534;
 
-    --soft-aqua: #EAF5F5;
-    --soft-peach: #FFF0E8;
-    --soft-green: #EAF3ED;
-    --soft-blue: #EAF1F5;
-
-    --shadow: 0 5px 20px rgba(11, 46, 51, 0.06);
-    --radius: 16px;
+    --font-display: "MONTECH V.02", "Space Grotesk", sans-serif;
+    --font-body: "Lenia Sans", "Plus Jakarta Sans", sans-serif;
 }
-
-
-/* =========================================
-   2. GLOBAL RESET
-========================================= */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
-    font-family: "DM Sans", sans-serif;
-    background: var(--background);
-    color: var(--text);
-    min-height: 100vh;
-}
-
-button,
-input,
-select {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-
-/* =========================================
-   3. DASHBOARD LAYOUT
-========================================= */
-
-.dashboard-layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-
-/* =========================================
-   4. SIDEBAR
-========================================= */
-
-.sidebar {
-    width: 255px;
-    min-width: 255px;
-    background: var(--dark-teal);
-    color: var(--white);
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 30px 20px 22px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 0 8px;
-    margin-bottom: 55px;
-}
-
-.brand-logo {
-    width: 43px;
-    height: 43px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--aqua);
-    color: var(--dark-teal);
-
-    border-radius: 13px;
-
-    font-family: "Manrope", sans-serif;
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.brand h2 {
-    font-family: "Manrope", sans-serif;
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.brand span {
-    display: block;
-    color: var(--muted-teal);
-    font-size: 12px;
-    margin-top: 3px;
-}
-
-
-/* =========================================
-   5. SIDEBAR NAVIGATION
-========================================= */
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.nav-heading {
-    color: var(--muted-teal);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-
-    padding: 0 12px;
-    margin-bottom: 9px;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-
-    padding: 13px 14px;
-
-    border-radius: 10px;
-
-    color: #D2E2E1;
-    font-size: 13px;
-    font-weight: 500;
-
-    transition: 0.25s ease;
-}
-
-.nav-link span {
-    width: 19px;
-    text-align: center;
-    font-size: 17px;
-}
-
-.nav-link:hover {
-    background: rgba(184, 227, 233, 0.12);
-    color: var(--white);
-}
-
-.nav-link.active {
-    background: var(--teal);
-    color: var(--white);
-    font-weight: 700;
-}
-
-
-/* =========================================
-   6. SIDEBAR BOTTOM
-========================================= */
-
-.sidebar-bottom {
-    margin-top: auto;
-}
-
-.doctor-mini-profile {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-
-    padding: 17px 8px;
-
-    border-top: 1px solid rgba(184, 227, 233, 0.2);
-}
-
-.profile-avatar {
-    width: 39px;
-    height: 39px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: var(--aqua);
-    color: var(--dark-teal);
-
-    font-weight: 800;
-    font-size: 13px;
-
-    flex-shrink: 0;
-}
-
-.doctor-mini-profile strong,
-.topbar-profile strong {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.doctor-mini-profile span {
-    display: block;
-    color: var(--muted-teal);
-    font-size: 11px;
-    margin-top: 3px;
-}
-
-.logout-button {
-    width: 100%;
-
-    padding: 12px;
-
-    border: 1px solid rgba(184, 227, 233, 0.25);
-    border-radius: 9px;
-
-    background: transparent;
-    color: #D2E2E1;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    transition: 0.25s ease;
-}
-
-.logout-button:hover {
-    background: rgba(184, 227, 233, 0.12);
-    color: var(--white);
-}
-
-
-/* =========================================
-   7. MAIN CONTENT
-========================================= */
-
-.main-content {
-    flex: 1;
-    min-width: 0;
-
-    padding: 30px 38px;
-}
-
-
-/* =========================================
-   8. TOPBAR
-========================================= */
-
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-    margin-bottom: 32px;
-}
-
-.breadcrumb {
-    color: var(--muted-text);
-    font-size: 11px;
-    margin-bottom: 7px;
-}
-
-.topbar h1 {
-    font-family: "Manrope", sans-serif;
-    font-size: 25px;
-    font-weight: 800;
-    color: var(--dark-teal);
-}
-
-.topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.icon-button {
-    width: 40px;
-    height: 40px;
-
-    border: 1px solid var(--border);
-    border-radius: 12px;
-
-    background: var(--white);
-    color: var(--teal);
-
-    font-size: 19px;
-}
-
-.icon-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-.topbar-profile {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-.topbar-profile span {
-    display: block;
-    color: var(--muted-text);
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-
-/* =========================================
-   9. WELCOME SECTION
-========================================= */
-
-.welcome-section {
-    background: var(--aqua);
-
-    padding: 27px 30px;
-    border-radius: var(--radius);
-
-    margin-bottom: 25px;
-
-    position: relative;
-    overflow: hidden;
-}
-
-.welcome-label {
-    color: var(--teal);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-
-    margin-bottom: 10px;
-}
-
-.welcome-section h2 {
-    font-family: "Manrope", sans-serif;
-    font-size: 23px;
-    font-weight: 800;
-    color: var(--dark-teal);
-
-    margin-bottom: 7px;
-}
-
-.welcome-section p:last-child {
-    color: var(--dark-teal);
-    font-size: 13px;
-    opacity: 0.8;
-}
-
-
-/* =========================================
-   10. OVERVIEW CARDS
-========================================= */
-
-.overview-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
-
-    margin-bottom: 27px;
-}
-
-.overview-card {
-    background: var(--white);
-
-    padding: 21px 19px;
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    transition: transform 0.25s ease;
-}
-
-.overview-card:hover {
-    transform: translateY(-3px);
-}
-
-.overview-icon {
-    width: 39px;
-    height: 39px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 11px;
-
-    font-size: 18px;
-    margin-bottom: 16px;
-}
-
-/* Keep existing HTML class names */
-
-.lavender-icon {
-    background: var(--soft-aqua);
-    color: var(--teal);
-}
-
-.peach-icon {
-    background: var(--soft-peach);
-    color: #B76D50;
-}
-
-.green-icon {
-    background: var(--soft-green);
-    color: #54816B;
-}
-
-.blue-icon {
-    background: var(--soft-blue);
-    color: #557C96;
-}
-
-.overview-card > p {
-    color: var(--muted-text);
-    font-size: 12px;
-    font-weight: 600;
-
-    margin-bottom: 7px;
-}
-
-.overview-card h3 {
-    font-family: "Manrope", sans-serif;
-    font-size: 27px;
-    font-weight: 800;
-    color: var(--dark-teal);
-
-    margin-bottom: 5px;
-}
-
-.overview-card > span {
-    color: var(--muted-text);
-    font-size: 10px;
-}
-
-
-/* =========================================
-   11. PATIENT WORKSPACE
-========================================= */
-
-.patient-workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-    gap: 20px;
-
-    align-items: start;
-}
-
-.patient-list-panel,
-.case-details-panel {
-    background: var(--white);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    min-width: 0;
-}
-
-.patient-list-panel {
-    padding: 23px;
-}
-
-.case-details-panel {
-    padding: 23px;
-}
-
-
-/* =========================================
-   12. PANEL HEADINGS
-========================================= */
-
-.panel-heading,
-.details-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 12px;
-    margin-bottom: 21px;
-}
-
-.panel-heading h2,
-.details-heading h2 {
-    font-family: "Manrope", sans-serif;
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--dark-teal);
-
-    margin-bottom: 5px;
-}
-
-.panel-heading p,
-.details-heading p {
-    color: var(--muted-text);
-    font-size: 11px;
-}
-
-.case-count {
-    background: var(--soft-aqua);
-    color: var(--teal);
-
-    padding: 7px 11px;
-    border-radius: 20px;
-
-    font-size: 10px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-
-/* =========================================
-   13. SEARCH AND FILTER
-========================================= */
-
-.patient-controls {
-    display: flex;
-    gap: 10px;
-
-    margin-bottom: 18px;
-}
-
-.patient-controls input,
-.patient-controls select {
-    min-width: 0;
-
-    height: 42px;
-
-    border: 1px solid var(--border);
-    border-radius: 9px;
-
-    background: var(--background);
-    color: var(--dark-teal);
-
-    padding: 0 12px;
-
-    font-size: 11px;
-    outline: none;
-
-    transition: 0.2s ease;
-}
-
-.patient-controls input {
-    flex: 1;
-}
-
-.patient-controls select {
-    width: 125px;
-}
-
-.patient-controls input::placeholder {
-    color: #93A5A5;
-}
-
-.patient-controls input:focus,
-.patient-controls select:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(79, 124, 130, 0.12);
-}
-
-
-/* =========================================
-   14. PATIENT TABLE
-========================================= */
-
-.patient-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.patient-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    text-align: left;
-}
-
-.patient-table thead {
-    background: var(--soft-aqua);
-}
-
-.patient-table th {
-    color: var(--teal);
-
-    font-size: 10px;
-    font-weight: 800;
-
-    padding: 13px 11px;
-
-    white-space: nowrap;
-}
-
-.patient-table td {
-    color: var(--text);
-
-    font-size: 11px;
-    padding: 14px 11px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.patient-table tbody tr {
-    transition: background 0.2s ease;
-}
-
-.patient-table tbody tr:not(:has(.empty-state)) {
-    cursor: pointer;
-}
-
-.patient-table tbody tr:not(:has(.empty-state)):hover {
-    background: var(--soft-aqua);
-}
-
-.patient-table tbody tr.selected {
-    background: #EAF5F5;
-}
-
-.patient-table .empty-state {
-    text-align: center;
-    color: var(--muted-text);
-
-    padding: 35px 15px;
-}
-
-
-/* =========================================
-   15. CASE STATUS
-========================================= */
-
-.status-badge {
-    display: inline-block;
-
-    padding: 5px 9px;
-    border-radius: 20px;
-
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.status-pending {
-    background: #FFF0DF;
-    color: #A76A32;
-}
-
-.status-reviewed {
-    background: #E5F2E9;
-    color: #477A59;
-}
-
-
-/* =========================================
-   16. CASE DETAILS EMPTY STATE
-========================================= */
-
-.case-empty-state {
-    min-height: 300px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    padding: 25px;
-}
-
-.empty-icon {
-    width: 56px;
-    height: 56px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--soft-aqua);
-    color: var(--teal);
-
-    border-radius: 17px;
-
-    font-size: 24px;
-
-    margin-bottom: 17px;
-}
-
-.case-empty-state h3 {
-    color: var(--dark-teal);
-    font-family: "Manrope", sans-serif;
-    font-size: 15px;
-
-    margin-bottom: 8px;
-}
-
-.case-empty-state p {
-    color: var(--muted-text);
-    font-size: 11px;
-    line-height: 1.7;
-    max-width: 220px;
+    font-family: var(--font-body);
+    background-color: var(--white-smoke);
+    color: var(--midnight-navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
 .hidden {
     display: none !important;
 }
 
-
-/* =========================================
-   17. SELECTED PATIENT
-========================================= */
-
-.case-details-content {
-    width: 100%;
-}
-
-.selected-patient {
+/* =====================================
+   TOP BAR (Dual-Tone Navy + Red Strip)
+===================================== */
+.topbar {
+    background-color: var(--pure-white);
+    border-bottom: 1px solid var(--silver-border);
+    padding: 16px 36px;
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    padding: 15px;
-
-    background: var(--soft-aqua);
-    border-radius: 12px;
-
-    margin-bottom: 20px;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
 }
 
-.selected-avatar {
-    width: 43px;
-    height: 43px;
+.topbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        var(--midnight-navy) 0%,
+        var(--midnight-navy) 70%,
+        var(--bright-red) 70%,
+        var(--bright-red) 100%
+    );
+}
 
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--midnight-navy);
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-bottom: 3px solid var(--bright-red);
+}
 
-    border-radius: 50%;
+.brand h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--midnight-navy);
+}
 
-    background: var(--teal);
-    color: var(--white);
+.brand span {
+    display: block;
+    font-size: 12px;
+    color: var(--slate-ink);
+}
 
-    font-size: 15px;
-    font-weight: 800;
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
+.clinician-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: var(--soft-coral);
+    color: var(--bright-red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* =====================================
+   MAIN CONTAINER & PAGE HEADER
+===================================== */
+.dashboard-container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 30px 36px 56px;
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bright-red);
+    margin-bottom: 6px;
+}
+
+.page-header h1 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--midnight-navy);
+}
+
+/* =====================================
+   OVERVIEW STATS GRID
+===================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: var(--pure-white);
+    border: 1px solid var(--silver-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--midnight-navy);
+    box-shadow: 0 6px 18px rgba(21, 27, 43, 0.04);
+}
+
+.stat-card.stat-pending {
+    border-left-color: var(--bright-red);
+}
+
+.stat-card.stat-reviewed {
+    border-left-color: var(--reviewed-ink);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slate-ink);
+    margin-bottom: 6px;
+}
+
+.stat-card strong {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--midnight-navy);
+}
+
+.stat-card.stat-pending strong {
+    color: var(--bright-red);
+}
+
+/* =====================================
+   SPLIT WORKSPACE
+===================================== */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel-card {
+    background-color: var(--pure-white);
+    border: 1px solid var(--silver-border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 12px 28px rgba(21, 27, 43, 0.05);
+}
+
+.panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-top h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--midnight-navy);
+}
+
+.case-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--midnight-navy);
+    background-color: var(--white-smoke);
+    border: 1px solid var(--silver-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.inspector-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bright-red);
+    background-color: var(--soft-coral);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* =====================================
+   SEARCH & FILTER CONTROLS
+===================================== */
+.controls-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.search-input,
+.filter-select {
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--silver-border);
+    background-color: var(--white-smoke);
+    color: var(--midnight-navy);
+    font-size: 14px;
+    font-family: var(--font-body);
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input {
+    flex: 1;
+}
+
+.search-input::placeholder {
+    color: #8890A0;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    outline: none;
+    background-color: var(--pure-white);
+    border-color: var(--midnight-navy);
+    box-shadow: 0 0 0 3px rgba(21, 27, 43, 0.1);
+}
+
+/* =====================================
+   PATIENT CASES TABLE
+===================================== */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.cases-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cases-table th,
+.cases-table td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--silver-border);
+}
+
+.cases-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-ink);
+    font-weight: 700;
+    background-color: var(--white-smoke);
+}
+
+.cases-table tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+.cases-table tbody tr:hover {
+    background-color: #F8F8FA;
+}
+
+.cases-table tbody tr.selected {
+    background-color: var(--soft-coral);
+}
+
+.cases-table tbody tr.selected td:first-child {
+    font-weight: 700;
+    color: var(--midnight-navy);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--slate-ink);
+    padding: 32px 12px;
+}
+
+/* STATUS PILLS */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background-color: var(--soft-coral);
+    color: var(--bright-red);
+}
+
+.status-reviewed {
+    background-color: var(--reviewed-bg);
+    color: var(--reviewed-ink);
+}
+
+/* =====================================
+   CASE SHEET INSPECTOR (RIGHT PANEL)
+===================================== */
+.inspector-empty {
+    background-color: var(--white-smoke);
+    border: 1.5px dashed var(--silver-border);
+    border-radius: 12px;
+    padding: 44px 24px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+    border-radius: 999px;
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inspector-empty h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--midnight-navy);
+    margin-bottom: 6px;
+}
+
+.inspector-empty p {
+    font-size: 14px;
+    color: var(--slate-ink);
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--silver-border);
+    margin-bottom: 18px;
+}
+
+.detail-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
+    border-bottom: 3px solid var(--bright-red);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
 }
 
-.selected-patient h3 {
-    font-family: "Manrope", sans-serif;
-    color: var(--dark-teal);
-
-    font-size: 14px;
-    font-weight: 800;
-
-    margin-bottom: 4px;
+.detail-header h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--midnight-navy);
 }
 
-.selected-patient p {
-    color: var(--muted-text);
-    font-size: 10px;
+.detail-header p {
+    font-size: 13px;
+    color: var(--slate-ink);
 }
 
-
-/* =========================================
-   18. DETAIL SECTIONS
-========================================= */
-
-.detail-section {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
+.detail-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
 
-.detail-section h4 {
-    color: var(--teal);
-
-    font-size: 10px;
-    font-weight: 800;
-
-    margin-bottom: 7px;
+.detail-block {
+    margin-bottom: 14px;
 }
 
-.detail-section p {
-    color: var(--text);
-
+.detail-block span {
+    display: block;
     font-size: 11px;
-    line-height: 1.7;
-
-    overflow-wrap: anywhere;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-ink);
+    margin-bottom: 5px;
 }
 
+.detail-block p {
+    background-color: var(--white-smoke);
+    border: 1px solid var(--silver-border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--midnight-navy);
+    white-space: pre-wrap;
+    line-height: 1.55;
+}
 
-/* =========================================
-   19. CASE ACTION BUTTONS
-========================================= */
-
-.case-actions {
+/* =====================================
+   SELECTIVE PILL & ARCHITECTURAL BUTTONS
+===================================== */
+.detail-actions {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
 }
 
-.download-button,
-.approve-button {
-    width: 100%;
-
-    min-height: 42px;
-
-    border-radius: 9px;
-
-    font-size: 11px;
+/* Primary Pill CTA in Bright Red */
+.primary-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--bright-red);
+    color: var(--pure-white);
+    font-family: var(--font-body);
+    font-size: 14px;
     font-weight: 700;
-
-    transition: 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(231, 71, 60, 0.26);
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
 
-.download-button {
-    background: var(--white);
-    border: 1px solid var(--teal);
-    color: var(--teal);
+.primary-btn:hover:not(:disabled) {
+    background-color: var(--crimson-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(231, 71, 60, 0.34);
 }
 
-.download-button:hover:not(:disabled) {
-    background: var(--soft-aqua);
+/* Secondary Architectural Button in Midnight Navy Outline */
+.secondary-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: var(--pure-white);
+    color: var(--midnight-navy);
+    border: 1.5px solid var(--midnight-navy);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.approve-button {
-    background: var(--teal);
-    border: 1px solid var(--teal);
-    color: var(--white);
+.secondary-btn:hover:not(:disabled) {
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
 }
 
-.approve-button:hover:not(:disabled) {
-    background: var(--dark-teal);
-    border-color: var(--dark-teal);
+/* Pill Logout Button */
+.logout-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: var(--pure-white);
+    color: var(--midnight-navy);
+    border: 1px solid var(--silver-border);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-
-/* =========================================
-   20. FOOTER
-========================================= */
-
-.dashboard-footer {
-    text-align: center;
-
-    color: var(--muted-text);
-    font-size: 10px;
-
-    padding: 27px 10px 10px;
+.logout-btn:hover {
+    border-color: var(--bright-red);
+    color: var(--bright-red);
 }
 
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
 
-/* =========================================
-   21. TABLET RESPONSIVENESS
-========================================= */
-
-@media (max-width: 1100px) {
-
-    .main-content {
-        padding: 27px 25px;
-    }
-
-    .sidebar {
-        width: 220px;
-        min-width: 220px;
-    }
-
-    .overview-grid {
+/* =====================================
+   RESPONSIVE
+===================================== */
+@media (max-width: 960px) {
+    .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .patient-workspace {
+    .workspace-grid {
         grid-template-columns: 1fr;
     }
 
-    .case-details-panel {
-        width: 100%;
+    .topbar,
+    .dashboard-container {
+        padding-left: 18px;
+        padding-right: 18px;
     }
-
 }
 
-
-/* =========================================
-   22. MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 700px) {
-
-    .dashboard-layout {
-        flex-direction: column;
+@media (max-width: 540px) {
+    .detail-two-col {
+        grid-template-columns: 1fr;
     }
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-
-        padding: 17px 18px;
-    }
-
-    .brand {
-        margin-bottom: 18px;
-    }
-
-    .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 7px;
-    }
-
-    .nav-heading {
-        display: none;
-    }
-
-    .nav-link {
-        padding: 10px 12px;
-        font-size: 11px;
-        gap: 7px;
-    }
-
-    .nav-link span {
-        font-size: 14px;
-        width: auto;
-    }
-
-    .sidebar-bottom {
-        margin-top: 15px;
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .doctor-mini-profile {
-        border-top: none;
-        padding: 5px 0;
-    }
-
-    .logout-button {
-        width: auto;
-        padding: 10px 15px;
-    }
-
-    .main-content {
-        padding: 23px 16px;
-    }
-
-    .topbar {
-        align-items: flex-start;
-        margin-bottom: 23px;
-    }
-
-    .topbar h1 {
-        font-size: 21px;
-    }
-
-    .topbar-actions {
-        gap: 10px;
-    }
-
-    .topbar-profile {
-        gap: 7px;
-    }
-
-    .topbar-profile strong {
-        font-size: 10px;
-    }
-
-    .topbar-profile span {
-        font-size: 9px;
-    }
-
-    .topbar-profile .profile-avatar {
-        width: 34px;
-        height: 34px;
-        font-size: 11px;
-    }
-
-    .welcome-section {
-        padding: 22px;
-    }
-
-    .welcome-section h2 {
-        font-size: 19px;
-    }
-
-    .overview-grid {
-        gap: 11px;
-    }
-
-    .overview-card {
-        padding: 16px;
-    }
-
-    .overview-card h3 {
-        font-size: 23px;
-    }
-
-    .patient-list-panel,
-    .case-details-panel {
-        padding: 17px;
-    }
-
-}
-
-
-/* =========================================
-   23. SMALL MOBILE SCREENS
-========================================= */
-
-@media (max-width: 420px) {
-
-    .main-content {
-        padding: 18px 12px;
-    }
-
-    .topbar h1 {
-        font-size: 18px;
-    }
-
-    .topbar-actions {
-        gap: 7px;
-    }
-
-    .icon-button {
-        width: 34px;
-        height: 34px;
-        font-size: 16px;
-    }
-
-    .topbar-profile span {
-        display: none;
-    }
-
-    .overview-card {
-        padding: 13px;
-    }
-
-    .overview-card > p {
-        font-size: 10px;
-    }
-
-    .overview-card > span {
-        font-size: 9px;
-    }
-
-    .patient-controls {
-        flex-direction: column;
-    }
-
-    .patient-controls select {
-        width: 100%;
-    }
-
-    .panel-heading h2,
-    .details-heading h2 {
-        font-size: 15px;
-    }
-
-    .patient-table th,
-    .patient-table td {
-        padding: 11px 8px;
-        font-size: 10px;
-    }
-
 }

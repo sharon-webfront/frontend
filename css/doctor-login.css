@@ -1,0 +1,421 @@
+/* =====================================
+   MediKiosk - Doctor Login Styles
+   Palette: White Smoke (#F0F0F0), Bright Red (#E7473C), Midnight Navy (#151B2B)
+   Fonts: MONTECH V.02 & Lenia Sans
+===================================== */
+
+@font-face {
+    font-family: "MONTECH V.02";
+    src: local("MONTECH V.02"), local("Montech V.02"),
+         url("../assets/fonts/MONTECH-V02.woff2") format("woff2"),
+         url("../assets/fonts/MONTECH-V02.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lenia Sans";
+    src: local("Lenia Sans"),
+         url("../assets/fonts/LeniaSans-Regular.woff2") format("woff2"),
+         url("../assets/fonts/LeniaSans-Regular.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --white-smoke: #F0F0F0;
+    --pure-white: #FFFFFF;
+    --bright-red: #E7473C;
+    --crimson-hover: #CC362C;
+    --soft-coral: #FDE4DF;
+    --midnight-navy: #151B2B;
+    --navy-muted: #242E47;
+    --slate-ink: #4A5162;
+    --silver-border: #D9DCE3;
+
+    --font-display: "MONTECH V.02", "Space Grotesk", sans-serif;
+    --font-body: "Lenia Sans", "Plus Jakarta Sans", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--white-smoke);
+    color: var(--midnight-navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* SPLIT-SCREEN LAYOUT */
+.doctor-split-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+}
+
+/* =====================================
+   LEFT WELCOMING PANEL (Pure White + Navy/Red Accents)
+===================================== */
+.welcome-panel {
+    background-color: var(--pure-white);
+    border-right: 1px solid var(--silver-border);
+    padding: 40px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Dual-tone top accent bar: Midnight Navy + Bright Red */
+.welcome-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--midnight-navy) 0%, var(--midnight-navy) 65%, var(--bright-red) 65%, var(--bright-red) 100%);
+}
+
+.welcome-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--midnight-navy);
+}
+
+/* Sharp architectural square mark */
+.brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 3px solid var(--bright-red);
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--midnight-navy);
+}
+
+/* Selective round-edged pill badge */
+.portal-pill {
+    padding: 6px 15px;
+    border-radius: 999px;
+    background-color: var(--soft-coral);
+    color: var(--bright-red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.welcome-body {
+    max-width: 470px;
+    margin: 28px 0;
+}
+
+.welcome-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--bright-red);
+    margin-bottom: 10px;
+}
+
+.welcome-body h1 {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--midnight-navy);
+    margin-bottom: 14px;
+}
+
+.welcome-subtitle {
+    font-size: 15px;
+    color: var(--slate-ink);
+    line-height: 1.65;
+    margin-bottom: 28px;
+}
+
+/* DEDICATED ILLUSTRATION / PHOTO SLOT */
+.illustration-frame {
+    width: 100%;
+    max-width: 400px;
+    height: 225px;
+    border-radius: 14px;
+    background-color: var(--white-smoke);
+    border: 1.5px solid var(--silver-border);
+    box-shadow: 6px 6px 0 var(--soft-coral);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.illustration-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.illustration-placeholder {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    text-align: center;
+    color: var(--midnight-navy);
+    font-size: 13px;
+    background: linear-gradient(135deg, var(--white-smoke) 0%, var(--soft-coral) 100%);
+}
+
+.placeholder-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
+    font-weight: 700;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.feature-chip {
+    padding: 5px 12px;
+    border-radius: 6px;
+    background-color: var(--white-smoke);
+    border: 1px solid var(--silver-border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--midnight-navy);
+}
+
+/* =====================================
+   RIGHT LOGIN PANEL (White Smoke Canvas)
+===================================== */
+.login-panel {
+    background-color: var(--white-smoke);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Crisp architectural card with subtle navy offset shadow */
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background-color: var(--pure-white);
+    border: 1px solid var(--silver-border);
+    border-radius: 12px;
+    padding: 40px 36px;
+    box-shadow: 0 16px 36px rgba(21, 27, 43, 0.08);
+}
+
+.login-header {
+    margin-bottom: 26px;
+}
+
+.login-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--bright-red);
+    margin-bottom: 6px;
+}
+
+.login-header h2 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--midnight-navy);
+    margin-bottom: 6px;
+}
+
+.login-description {
+    font-size: 14px;
+    color: var(--slate-ink);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--midnight-navy);
+}
+
+/* Clean rectangular inputs (8px corners) to contrast with round pill buttons */
+.input-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--silver-border);
+    background-color: var(--white-smoke);
+    color: var(--midnight-navy);
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-group input::placeholder {
+    color: #8890A0;
+}
+
+.input-group input:focus {
+    outline: none;
+    background-color: var(--pure-white);
+    border-color: var(--midnight-navy);
+    box-shadow: 0 0 0 3px rgba(21, 27, 43, 0.12);
+}
+
+.form-message {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bright-red);
+}
+
+/* SELECTIVE ROUND-EDGED PILL SUBMIT BUTTON */
+.pill-submit-btn {
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--bright-red);
+    color: var(--pure-white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 18px rgba(231, 71, 60, 0.28);
+}
+
+.pill-submit-btn:hover:not(:disabled) {
+    background-color: var(--crimson-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(231, 71, 60, 0.36);
+}
+
+.pill-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.pill-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-card-footer {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--white-smoke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--slate-ink);
+}
+
+/* SELECTIVE ROUND-EDGED PILL SWITCH BUTTON */
+.patient-switch-pill {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--midnight-navy);
+    background-color: transparent;
+    color: var(--midnight-navy);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.patient-switch-pill:hover {
+    background-color: var(--midnight-navy);
+    color: var(--pure-white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 920px) {
+    .doctor-split-page {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--silver-border);
+        padding: 32px 24px;
+    }
+
+    .welcome-body h1 {
+        font-size: 32px;
+    }
+
+    .illustration-frame {
+        height: 185px;
+    }
+
+    .login-panel {
+        padding: 32px 20px;
+    }
+
+    .login-card {
+        padding: 30px 24px;
+    }
+}

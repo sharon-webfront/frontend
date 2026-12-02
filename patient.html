@@ -1,29 +1,37 @@
-
 <!DOCTYPE html>
-<html lang="en" id="pageRoot">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MediKiosk | Patient Account</title>
+    <title>MediKiosk | Patient Portal</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Patient CSS -->
     <link rel="stylesheet" href="css/patient.css">
 </head>
 
 <body>
 
-    <main class="patient-page">
+    <div class="patient-page">
 
-        <!-- Left Illustration Section -->
+        <div class="language-switcher">
+            <button class="language-btn active" data-lang="en" type="button">
+                English
+            </button>
+
+            <button class="language-btn" data-lang="kn" type="button">
+                ಕನ್ನಡ
+            </button>
+        </div>
+
+        <!-- LEFT VISUAL SECTION -->
         <section class="patient-visual">
 
             <a href="index.html" class="patient-brand">
@@ -32,210 +40,165 @@
             </a>
 
             <div class="visual-content">
+                <span class="visual-tag">PATIENT CARE PORTAL</span>
 
-                <h1 id="visualHeading">Your health matters.</h1>
+                <h1 id="visualHeading">
+                    Your health journey begins here.
+                </h1>
 
                 <p id="visualDescription">
-                    A simpler way to share your health story
-                    and keep your doctor informed.
+                    Sign in or create your patient account to prepare your medical
+                    details before your consultation.
                 </p>
 
                 <div class="patient-illustration">
-
-    <img
-        src="assets/patient-illustration.jpg"
-        alt="Doctor consulting with a patient"
-        class="patient-image"
-    >
-
-</div>
-
+                    <img
+                        src="assets/patient-healthcare.png"
+                        alt="Patient healthcare illustration"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div class="illustration-fallback" style="display: none;">
+                        <span>Add illustration at <strong>assets/patient-healthcare.png</strong></span>
+                    </div>
+                </div>
             </div>
 
         </section>
 
-
-        <!-- Right Account Section -->
+        <!-- RIGHT ACCOUNT SECTION -->
         <section class="patient-account">
-
-            <!-- Language Selector -->
-            <div class="language-switcher">
-
-                <button
-                    type="button"
-                    class="language-btn active"
-                    data-lang="en">
-                    English
-                </button>
-
-                <button
-                    type="button"
-                    class="language-btn"
-                    data-lang="kn">
-                    ಕನ್ನಡ
-                </button>
-
-            </div>
-
 
             <div class="account-container">
 
-                <!-- Account Heading -->
                 <div class="account-heading">
-
-                    <h2 id="formHeading">Welcome back</h2>
-
-                    <p id="formDescription">
-                        Sign in to continue to your patient account.
+                    <h2 id="accountTitle">Welcome back</h2>
+                    <p id="accountSubtitle">
+                        Sign in to continue to your patient dashboard.
                     </p>
-
                 </div>
 
-
-                <!-- Login and Registration Tabs -->
+                <!-- TABS -->
                 <div class="account-tabs">
-
                     <button
-                        type="button"
                         class="tab-btn active"
                         id="loginTab"
-                        data-translate="login">
-                        Login
+                        type="button"
+                    >
+                        Log in
                     </button>
 
                     <button
-                        type="button"
                         class="tab-btn"
                         id="registerTab"
-                        data-translate="register">
+                        type="button"
+                    >
                         Register
                     </button>
-
                 </div>
 
-
-                <!-- Login Form -->
-                <form id="loginForm" class="account-form">
+                <!-- LOGIN FORM -->
+                <form class="account-form" id="loginForm">
 
                     <div class="form-group">
-
-                        <label
-                            for="loginUsername"
-                            data-translate="username">
+                        <label for="loginUsername" id="loginUsernameLabel">
                             Username
                         </label>
 
                         <input
                             type="text"
                             id="loginUsername"
-                            name="username"
-                            data-placeholder="enterUsername"
                             placeholder="Enter your username"
-                            required>
-
+                            autocomplete="username"
+                            required
+                        >
                     </div>
 
-
                     <div class="form-group">
-
-                        <label
-                            for="loginPassword"
-                            data-translate="password">
+                        <label for="loginPassword" id="loginPasswordLabel">
                             Password
                         </label>
 
                         <input
                             type="password"
                             id="loginPassword"
-                            name="password"
-                            data-placeholder="enterPassword"
                             placeholder="Enter your password"
-                            required>
-
+                            autocomplete="current-password"
+                            required
+                        >
                     </div>
 
+                    <p class="form-message" id="loginMessage" aria-live="polite"></p>
 
-                    <button
-                        type="submit"
-                        class="account-submit"
-                        data-translate="login">
-                        Login
+                    <button type="submit" class="account-submit" id="loginSubmit">
+                        Log in
                     </button>
-
-                    <p class="form-message" id="loginMessage"></p>
 
                 </form>
 
-
-                <!-- Registration Form -->
-                <form id="registerForm" class="account-form hidden">
+                <!-- REGISTER FORM -->
+                <form class="account-form hidden" id="registerForm">
 
                     <div class="form-group">
-
-                        <label
-                            for="registerUsername"
-                            data-translate="username">
+                        <label for="registerUsername" id="registerUsernameLabel">
                             Username
                         </label>
 
                         <input
                             type="text"
                             id="registerUsername"
-                            name="username"
-                            data-placeholder="chooseUsername"
                             placeholder="Choose a username"
-                            required>
-
+                            autocomplete="username"
+                            required
+                        >
                     </div>
 
-
                     <div class="form-group">
-
-                        <label
-                            for="registerPassword"
-                            data-translate="password">
+                        <label for="registerPassword" id="registerPasswordLabel">
                             Password
                         </label>
 
                         <input
                             type="password"
                             id="registerPassword"
-                            name="password"
-                            data-placeholder="createPassword"
                             placeholder="Create a password"
-                            required>
-
+                            autocomplete="new-password"
+                            required
+                        >
                     </div>
 
+                    <div class="form-group">
+                        <label for="confirmPassword" id="confirmPasswordLabel">
+                            Confirm password
+                        </label>
 
-                    <button
-                        type="submit"
-                        class="account-submit"
-                        data-translate="createAccount">
-                        Create Account
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <p class="form-message" id="registerMessage" aria-live="polite"></p>
+
+                    <button type="submit" class="account-submit" id="registerSubmit">
+                        Create patient account
                     </button>
-
-                    <p class="form-message" id="registerMessage"></p>
 
                 </form>
 
-
-                <!-- Footer -->
                 <p class="account-footer" id="accountFooter">
-                    Your health information deserves care and privacy.
+                    Are you a doctor? <a href="doctor-login.html" class="doctor-portal-link">Sign in at the Doctor Portal</a>
                 </p>
 
             </div>
 
         </section>
 
-    </main>
+    </div>
 
-
-    <!-- Patient JavaScript -->
     <script src="js/patient.js"></script>
 
 </body>
-
 </html>
-

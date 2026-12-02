@@ -1,28 +1,50 @@
-
 /* =====================================
    MediKiosk - Patient Login & Register
-   Lemon & Olive Theme
+   Palette: #E43D12, #D6536D, #FFA2B6, #EFB11D, #EBE9E1
+   Fonts: Editorial Today Serif & Boldonse
 ===================================== */
 
-/* 1. COLOR PALETTE */
-
-:root {
-    --lemon: #FFFF66;
-    --golden-yellow: #FFE566;
-    --muted-olive: #D6D58B;
-    --olive: #B3B347;
-    --deep-olive: #4F5540;
-
-    --background: #FFFDF2;
-    --white: #FFFFFF;
-    --soft-background: #F1EFD9;
-    --border: #D9D6B8;
-    --muted-text: #77784D;
+@font-face {
+    font-family: "Editorial Today Serif";
+    src: local("Editorial Today Serif"), local("Editorial Today"),
+         url("../assets/fonts/EditorialTodaySerif-Regular.woff2") format("woff2"),
+         url("../assets/fonts/EditorialTodaySerif-Regular.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
 }
 
-/* 2. GENERAL RESET */
+@font-face {
+    font-family: "Boldonse";
+    src: local("Boldonse"),
+         url("../assets/fonts/Boldonse-Regular.woff2") format("woff2"),
+         url("../assets/fonts/Boldonse-Regular.ttf") format("truetype");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
 
-* {
+:root {
+    --vermilion-red: #E43D12;
+    --rose-coral: #D6536D;
+    --blush-pink: #FFA2B6;
+    --marigold-gold: #EFB11D;
+    --stone-cream: #EBE9E1;
+
+    --soft-linen: #E3DFD3;
+    --warm-blush-surface: #F6DFDF;
+    --ink-dark: #231614;
+    --ink-muted: #5A4542;
+    --border-subtle: rgba(35, 22, 20, 0.14);
+
+    --font-editorial: "Editorial Today Serif", "Cormorant Garamond", Georgia, serif;
+    --font-boldonse: "Boldonse", "Anton", "DM Sans", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -33,9 +55,9 @@ html {
 }
 
 body {
-    font-family: "DM Sans", sans-serif;
-    background: var(--background);
-    color: var(--deep-olive);
+    font-family: var(--font-body);
+    background-color: var(--stone-cream);
+    color: var(--ink-dark);
     min-height: 100vh;
     min-width: 320px;
 }
@@ -49,6 +71,7 @@ button {
     cursor: pointer;
 }
 
+/* SPLIT SCREEN SHELL */
 .patient-page {
     display: flex;
     min-height: 100vh;
@@ -58,74 +81,92 @@ button {
     overflow: hidden;
 }
 
-/* 3. LEFT ILLUSTRATION SECTION */
-
+/* LEFT ILLUSTRATION SECTION */
 .patient-visual {
     width: 50%;
     flex: 1 1 50%;
-    background: var(--muted-olive);
+    background: linear-gradient(160deg, rgba(255, 162, 182, 0.34) 0%, var(--soft-linen) 100%);
+    border-right: 1px solid var(--border-subtle);
     padding: 35px 7%;
-
     display: flex;
     flex-direction: column;
 }
 
 .patient-brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 12px;
-
-    font-family: "Manrope", sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--deep-olive);
     text-decoration: none;
+    color: var(--ink-dark);
+    width: fit-content;
+}
+
+.patient-brand span:last-child {
+    font-family: var(--font-editorial);
+    font-size: 24px;
+    font-weight: 700;
 }
 
 .brand-logo {
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
-
-    background: var(--olive);
-    color: var(--white);
+    background-color: var(--vermilion-red);
+    color: var(--stone-cream);
     border-radius: 13px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    font-size: 23px;
+    font-family: var(--font-boldonse);
+    font-size: 20px;
+    box-shadow: 0 8px 18px rgba(228, 61, 18, 0.22);
 }
 
 .visual-content {
     margin: auto 0;
-    padding: 50px 0;
+    padding: 40px 0;
+}
+
+.visual-tag {
+    display: inline-block;
+    font-family: var(--font-boldonse);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vermilion-red);
+    background-color: rgba(239, 177, 29, 0.28);
+    border: 1px solid rgba(214, 83, 109, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
 }
 
 .visual-content h1 {
-    font-family: "Manrope", sans-serif;
-    font-size: 43px;
-    font-weight: 800;
-    color: var(--deep-olive);
-    line-height: 1.2;
-    margin-bottom: 20px;
+    font-family: var(--font-editorial);
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    line-height: 1.1;
+    margin-bottom: 16px;
 }
 
 .visual-content p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--deep-olive);
-    max-width: 400px;
+    font-family: var(--font-editorial);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 420px;
 }
-
-/* Illustration area */
 
 .patient-illustration {
     width: 100%;
-    min-height: 300px;
-    margin-top: 35px;
-
+    max-width: 440px;
+    min-height: 240px;
+    margin-top: 28px;
+    padding: 8px;
+    border-radius: 20px;
+    background-color: rgba(235, 233, 225, 0.72);
+    border: 1px solid rgba(214, 83, 109, 0.28);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -134,162 +175,166 @@ button {
 .patient-illustration img {
     display: block;
     width: 100%;
-    max-width: 100%;
     height: auto;
-    object-fit: contain;
-    border-radius: 18px;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
 }
 
-/* 4. RIGHT ACCOUNT SECTION */
+.illustration-fallback {
+    width: 100%;
+    min-height: 210px;
+    border-radius: 14px;
+    background-color: var(--soft-linen);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+}
 
+/* RIGHT ACCOUNT SECTION */
 .patient-account {
     width: 50%;
     flex: 1 1 50%;
-
-    background: var(--background);
-
+    background-color: var(--stone-cream);
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 90px 45px 45px;
 }
 
 .account-container {
     width: 100%;
-    max-width: 420px;
+    max-width: 430px;
+    background-color: var(--soft-linen);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    padding: 34px 30px;
+    box-shadow: 0 18px 40px rgba(35, 22, 20, 0.07);
 }
 
-/* Heading */
-
 .account-heading {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 .account-heading h2 {
-    font-family: "Manrope", sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--deep-olive);
-    margin-bottom: 10px;
-    line-height: 1.25;
+    font-family: var(--font-editorial);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    margin-bottom: 6px;
+    line-height: 1.15;
 }
 
 .account-heading p {
-    font-size: 15px;
-    color: var(--muted-text);
-    line-height: 1.6;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.55;
 }
 
-/* 5. LOGIN AND REGISTER TABS */
-
+/* LOGIN AND REGISTER TABS */
 .account-tabs {
     display: flex;
-    background: var(--soft-background);
+    background-color: var(--stone-cream);
+    border: 1px solid var(--border-subtle);
     padding: 5px;
-    border-radius: 10px;
-    margin-bottom: 30px;
+    border-radius: 999px;
+    margin-bottom: 24px;
     gap: 5px;
 }
 
 .tab-btn {
     flex: 1;
     min-width: 0;
-    padding: 12px;
-
+    padding: 10px 14px;
     border: none;
-    border-radius: 8px;
-
+    border-radius: 999px;
     background: transparent;
-    color: var(--deep-olive);
-
-    font-family: "DM Sans", sans-serif;
-    font-size: 15px;
+    color: var(--ink-muted);
+    font-family: var(--font-body);
+    font-size: 14px;
     font-weight: 600;
-
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .tab-btn.active {
-    background: var(--white);
-    color: var(--deep-olive);
+    background-color: var(--marigold-gold);
+    color: var(--ink-dark);
+    font-weight: 700;
 }
 
 .tab-btn:hover:not(.active) {
-    background: var(--muted-olive);
+    background-color: rgba(255, 162, 182, 0.35);
+    color: var(--ink-dark);
 }
 
-/* 6. FORM STYLING */
-
+/* FORM STYLING */
 .account-form {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
 }
 
 .form-group label {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--deep-olive);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-dark);
 }
 
 .form-group input {
     width: 100%;
     min-width: 0;
-    padding: 15px;
-
-    border: 1px solid var(--border);
-    border-radius: 9px;
-
-    background: var(--white);
-    color: var(--deep-olive);
-
-    font-family: "DM Sans", sans-serif;
+    padding: 13px 15px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background-color: var(--stone-cream);
+    color: var(--ink-dark);
+    font-family: var(--font-body);
     font-size: 15px;
-
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input:focus {
-    border-color: var(--olive);
-    box-shadow: 0 0 0 3px rgba(179, 179, 71, 0.2);
+    background-color: var(--warm-blush-surface);
+    border-color: var(--vermilion-red);
+    box-shadow: 0 0 0 3px rgba(228, 61, 18, 0.14);
 }
 
 .form-group input::placeholder {
-    color: #929276;
+    color: #87716E;
 }
 
-/* Submit button */
-
+/* PRIMARY SUBMIT PILL BUTTON */
 .account-submit {
     width: 100%;
-    padding: 16px;
-
-    background: var(--olive);
-    color: var(--white);
-
+    padding: 15px 20px;
+    background-color: var(--vermilion-red);
+    color: var(--stone-cream);
     border: none;
-    border-radius: 9px;
-
-    font-family: "DM Sans", sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    border-radius: 999px;
+    font-family: var(--font-boldonse);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 22px rgba(228, 61, 18, 0.24);
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.account-submit:hover {
-    background: var(--deep-olive);
+.account-submit:hover:not(:disabled) {
+    background-color: var(--rose-coral);
+    transform: translateY(-1px);
 }
 
-.account-submit:active {
+.account-submit:active:not(:disabled) {
     transform: scale(0.99);
 }
 
@@ -298,77 +343,77 @@ button {
     cursor: not-allowed;
 }
 
-/* Form messages */
-
 .form-message {
+    min-height: 18px;
     font-size: 13px;
-    color: var(--muted-text);
+    font-weight: 600;
+    color: var(--vermilion-red);
     line-height: 1.5;
 }
-
-/* Utility class */
 
 .hidden {
     display: none !important;
 }
 
-/* Footer */
-
+/* FOOTER */
 .account-footer {
-    margin-top: 35px;
+    margin-top: 24px;
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
-    color: var(--muted-text);
+    color: var(--ink-muted);
 }
 
-/* 7. LANGUAGE SELECTOR */
+.doctor-portal-link {
+    color: var(--vermilion-red);
+    font-weight: 700;
+    text-decoration: underline;
+}
 
+/* LANGUAGE SELECTOR */
 .language-switcher {
     position: absolute;
-    top: 28px;
+    top: 26px;
     right: 35px;
     z-index: 10;
-
     display: flex;
     gap: 6px;
     padding: 5px;
-
-    background: var(--soft-background);
-    border-radius: 30px;
+    background-color: var(--soft-linen);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
 }
 
 .language-btn {
     border: none;
     background: transparent;
-    color: var(--deep-olive);
-
-    padding: 9px 15px;
-    border-radius: 25px;
-
-    font-family: "DM Sans", sans-serif;
+    color: var(--ink-muted);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-family: var(--font-body);
     font-size: 13px;
-
+    font-weight: 600;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .language-btn.active {
-    background: var(--golden-yellow);
-    color: var(--deep-olive);
-    font-weight: 600;
+    background-color: var(--marigold-gold);
+    color: var(--ink-dark);
+    font-weight: 700;
 }
 
 .language-btn:hover:not(.active) {
-    background: var(--muted-olive);
+    background-color: rgba(255, 162, 182, 0.35);
+    color: var(--ink-dark);
 }
 
-/* 8. KEYBOARD ACCESSIBILITY */
-
+/* KEYBOARD ACCESSIBILITY */
 .tab-btn:focus-visible,
 .account-submit:focus-visible,
 .language-btn:focus-visible,
-.patient-brand:focus-visible {
-    outline: 3px solid var(--deep-olive);
+.patient-brand:focus-visible,
+.doctor-portal-link:focus-visible {
+    outline: 3px solid var(--vermilion-red);
     outline-offset: 3px;
 }
 
@@ -376,10 +421,8 @@ button {
     outline: none;
 }
 
-/* 9. TABLET RESPONSIVENESS */
-
+/* TABLET RESPONSIVENESS */
 @media (max-width: 900px) {
-
     .patient-visual {
         flex: 1 1 45%;
         width: 45%;
@@ -389,30 +432,28 @@ button {
     .patient-account {
         flex: 1 1 55%;
         width: 55%;
-        padding: 90px 35px 35px;
+        padding: 90px 30px 35px;
     }
 
     .visual-content h1 {
-        font-size: 34px;
+        font-size: 36px;
     }
 
     .visual-content p {
-        font-size: 15px;
+        font-size: 17px;
     }
 
     .patient-illustration {
-        min-height: 220px;
+        min-height: 190px;
     }
 
     .account-heading h2 {
-        font-size: 27px;
+        font-size: 30px;
     }
 }
 
-/* 10. MOBILE RESPONSIVENESS */
-
+/* MOBILE RESPONSIVENESS */
 @media (max-width: 650px) {
-
     .patient-page {
         flex-direction: column;
         overflow: visible;
@@ -421,125 +462,78 @@ button {
     .patient-visual {
         width: 100%;
         flex: none;
-        padding: 75px 7% 25px;
-    }
-
-    .patient-brand {
-        font-size: 20px;
-    }
-
-    .brand-logo {
-        width: 40px;
-        height: 40px;
-        font-size: 21px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 75px 7% 28px;
     }
 
     .visual-content {
-        margin: 35px 0 10px;
+        margin: 28px 0 8px;
         padding: 0;
     }
 
     .visual-content h1 {
-        font-size: 32px;
+        font-size: 34px;
         margin-bottom: 12px;
     }
 
     .visual-content p {
-        font-size: 14px;
-        line-height: 1.7;
+        font-size: 16px;
     }
 
     .patient-illustration {
-        min-height: 120px;
-        margin-top: 15px;
+        min-height: 140px;
+        margin-top: 18px;
     }
 
     .patient-account {
         width: 100%;
         flex: none;
-        padding: 40px 7%;
+        padding: 32px 6% 42px;
     }
 
     .account-container {
         max-width: 500px;
-    }
-
-    .account-heading {
-        margin-bottom: 25px;
+        padding: 26px 20px;
     }
 
     .account-heading h2 {
-        font-size: 27px;
-    }
-
-    .account-tabs {
-        margin-bottom: 25px;
-    }
-
-    .account-form {
-        gap: 19px;
-    }
-
-    .account-footer {
-        margin-top: 28px;
-    }
-
-    .language-switcher {
-        top: 15px;
-        right: 7%;
-    }
-}
-
-/* 11. SMALL MOBILE SCREENS */
-
-@media (max-width: 420px) {
-
-    .patient-visual {
-        padding-left: 6%;
-        padding-right: 6%;
-    }
-
-    .visual-content h1 {
         font-size: 28px;
     }
 
-    .visual-content p {
-        font-size: 13px;
+    .language-switcher {
+        top: 16px;
+        right: 6%;
     }
+}
 
-    .patient-account {
-        padding: 32px 6%;
+/* SMALL MOBILE SCREENS */
+@media (max-width: 420px) {
+    .visual-content h1 {
+        font-size: 30px;
     }
 
     .account-heading h2 {
         font-size: 25px;
     }
 
-    .account-heading p {
-        font-size: 14px;
-    }
-
     .tab-btn {
-        padding: 11px 8px;
-        font-size: 14px;
+        padding: 9px 10px;
+        font-size: 13px;
     }
 
     .form-group input {
-        padding: 13px;
+        padding: 12px 13px;
         font-size: 14px;
     }
 
     .account-submit {
-        padding: 14px;
-        font-size: 15px;
-    }
-
-    .language-switcher {
-        right: 6%;
+        padding: 14px 16px;
+        font-size: 13px;
     }
 
     .language-btn {
-        padding: 8px 12px;
+        padding: 7px 12px;
         font-size: 12px;
     }
 }

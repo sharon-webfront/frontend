@@ -2,7 +2,17 @@
 /* =====================================
    MediKiosk - Patient Dashboard
    Language Switching + Navigation
+   Patient Case History - M1 Backend
 ===================================== */
+
+
+// =====================================
+// 0. REQUIRE PATIENT LOGIN
+// =====================================
+
+if (!sessionStorage.getItem("medikiosk_token")) {
+    window.location.replace("patient.html");
+}
 
 
 // =====================================
@@ -279,3 +289,135 @@ const savedLanguage =
     sessionStorage.getItem("medikiosk_language") || "en";
 
 changeLanguage(savedLanguage);
+
+
+// =====================================
+// 10. LOAD PATIENT CASE HISTORY
+// M1 BACKEND CONNECTION
+// =====================================
+
+const DASHBOARD_API_URL =
+    "http://127.0.0.1:5000/api";
+
+
+async function loadPatientCaseSheets() {
+
+    const caseList = document.getElementById("caseList");
+
+    const emptyCasesState =
+        document.getElementById("emptyCasesState");
+
+    const authToken =
+        sessionStorage.getItem("medikiosk_token");
+
+    if (!authToken) {
+        window.location.replace("patient.html");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${DASHBOARD_API_URL}/patient/case-sheets`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${authToken}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        console.log(
+            "Patient case sheets:",
+            response.status,
+            data
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                data.error ||
+                data.message ||
+                "Unable to load case history."
+            );
+        }
+
+        caseList.replaceChildren();
+
+        const caseSheets = data.case_sheets || [];
+
+        if (caseSheets.length === 0) {
+
+            emptyCasesState.hidden = false;
+            return;
+
+        }
+
+        emptyCasesState.hidden = true;
+
+        caseSheets.forEach(function (sheet) {
+
+            const card = document.createElement("article");
+
+            card.className = "case-card";
+
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+                sheet.chief_complaint || "Consultation";
+
+
+            const patientDetails = document.createElement("p");
+
+            patientDetails.textContent =
+                `${sheet.patient_name || "Patient"} · ${sheet.age ?? "Age unavailable"} years · ${sheet.gender || "Gender unavailable"}`;
+
+
+            const status = document.createElement("p");
+
+            status.textContent =
+                `Status: ${sheet.interview_status || "Unavailable"}`;
+
+
+            const verification = document.createElement("p");
+
+            verification.textContent =
+                sheet.is_verified_by_doctor
+                    ? "Doctor verified"
+                    : "Awaiting doctor verification";
+
+
+            card.append(
+                heading,
+                patientDetails,
+                status,
+                verification
+            );
+
+            caseList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Patient case history error:",
+            error
+        );
+
+        caseList.textContent =
+            currentLanguage === "kn"
+                ? "ಪ್ರಕರಣಗಳ ಇತಿಹಾಸವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+                : "Unable to load your case history. Please refresh the page.";
+
+        emptyCasesState.hidden = true;
+
+    }
+
+}
+
+
+// Load patient case history when dashboard opens.
+loadPatientCaseSheets();
