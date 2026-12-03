@@ -57,9 +57,10 @@
                     class="help-btn"
                     id="helpBtn"
                     aria-label="Help"
-                    aria-expanded="false">
+                    aria-expanded="false"
+                    aria-controls="helpPanel">
 
-                    <span class="help-icon">?</span>
+                    <span class="help-icon" aria-hidden="true">?</span>
                     <span class="help-text" data-translate="help">Help</span>
 
                 </button>
@@ -69,11 +70,14 @@
         </header>
 
 
-        <!-- HELP PANEL -->
-        <section class="help-panel hidden" id="helpPanel">
+        <!-- COMPACT IN-PAGE STEP-BY-STEP HELP POP-UP -->
+        <aside class="help-panel hidden" id="helpPanel" role="dialog" aria-modal="false" aria-labelledby="helpPanelTitle">
 
-            <div class="help-panel-heading">
-                <h2 data-translate="helpTitle">How to use MediKiosk</h2>
+            <div class="help-panel-top">
+                <div>
+                    <span class="help-status-pill" id="helpProgressBadge">Step 2 of 3</span>
+                    <h2 id="helpPanelTitle" data-translate="helpTitle">How to use MediKiosk</h2>
+                </div>
 
                 <button type="button"
                     id="closeHelpBtn"
@@ -83,16 +87,14 @@
                 </button>
             </div>
 
-            <p data-translate="helpDescription">
-                Start a consultation to share your health concerns.
-                Your responses will help prepare information for your doctor.
-            </p>
+            <ol class="help-steps-list" id="helpStepsList"></ol>
 
-            <p data-translate="helpPrevious">
-                Your previous case sheets will appear in the Previous Cases section.
-            </p>
+            <div class="help-next-box">
+                <strong id="helpNextLabel">Next step:</strong>
+                <p id="helpNextText"></p>
+            </div>
 
-        </section>
+        </aside>
 
 
         <!-- MAIN CONTENT -->
@@ -229,12 +231,6 @@
                 </div>
 
 
-                <!--
-                    Actual case records will be loaded here
-                    after backend integration.
-                    No sample patient records are included.
-                -->
-
                 <div class="empty-state" id="emptyCasesState">
 
                     <div class="empty-icon" aria-hidden="true">
@@ -252,7 +248,6 @@
 
                 </div>
 
-                <!-- Backend case records will be inserted here later -->
                 <div class="case-list" id="caseList"></div>
 
             </section>
@@ -275,4 +270,5 @@
     <script src="js/dashboard.js"></script>
 
 </body>
+
 </html>

@@ -20,6 +20,7 @@ let previousAIContext = null;
 let latestAIResponse = null;
 let aiBusy = false;
 let conversationHistory = [];
+let activeStage = 1;
 
 const translations = {
     en: {
@@ -96,8 +97,32 @@ const translations = {
         reviewNote: "Confirm your details above and submit your case sheet for doctor review.",
         submitCaseBtn: "Submit case sheet to doctor ✓",
         backInterview: "← Back to consultation",
-        helpHeading: "Need help?",
-        helpDescription: "Enter your basic profile details first, answer each AI follow-up question in Step 2, and submit your case sheet on the final review step.",
+        helpHeading: "Step-by-step guide",
+        helpBadgePrefix: "Step",
+        helpBadgeOf: "of",
+        helpCompletedTag: "Completed",
+        helpCurrentTag: "Current step",
+        helpUpcomingTag: "Upcoming",
+        helpNextLabel: "What to do next:",
+        helpSteps: [
+            {
+                title: "Basic patient details",
+                instruction: "Fill in your full name, date of birth, gender, and preferred language, then click Start AI consultation →."
+            },
+            {
+                title: "Guided AI consultation",
+                instruction: "Reply to each follow-up question by typing or clicking 🎙 Speak, then click Continue to review → when finished."
+            },
+            {
+                title: "Review & submit case sheet",
+                instruction: "Check your profile, transcript, and extracted medical details, then click Submit case sheet to doctor ✓."
+            }
+        ],
+        helpNextByStage: {
+            1: "Enter your name, date of birth, gender, and language, then click 'Start AI consultation →' to move to Step 2.",
+            2: "Answer the AI's question in the text box or with '🎙 Speak'. Once you have shared your details, click 'Continue to review →'.",
+            3: "Review your details and transcript carefully, then click 'Submit case sheet to doctor ✓' to send it to your doctor."
+        },
         validation: "Please complete your full name, date of birth, gender, and preferred language."
     },
     kn: {
@@ -174,8 +199,32 @@ const translations = {
         reviewNote: "ಮೇಲಿನ ವಿವರಗಳನ್ನು ದೃಢೀಕರಿಸಿ ಮತ್ತು ವೈದ್ಯರ ಪರಿಶೀಲನೆಗಾಗಿ ಕೇಸ್ ಶೀಟ್ ಸಲ್ಲಿಸಿ.",
         submitCaseBtn: "ವೈದ್ಯರಿಗೆ ಕೇಸ್ ಶೀಟ್ ಸಲ್ಲಿಸಿ ✓",
         backInterview: "← ಸಮಾಲೋಚನೆಗೆ ಹಿಂತಿರುಗಿ",
-        helpHeading: "ಸಹಾಯ ಬೇಕೇ?",
-        helpDescription: "ಮೊದಲು ನಿಮ್ಮ ಮೂಲ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ, ನಂತರ AI ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ ಮತ್ತು ಕೇಸ್ ಶೀಟ್ ಸಲ್ಲಿಸಿ.",
+        helpHeading: "ಹಂತ ಹಂತದ ಮಾರ್ಗದರ್ಶಿ",
+        helpBadgePrefix: "ಹಂತ",
+        helpBadgeOf: "/",
+        helpCompletedTag: "ಪೂರ್ಣಗೊಂಡಿದೆ",
+        helpCurrentTag: "ಪ್ರಸ್ತುತ ಹಂತ",
+        helpUpcomingTag: "ಮುಂದಿನದು",
+        helpNextLabel: "ಮುಂದೆ ಏನು ಮಾಡಬೇಕು:",
+        helpSteps: [
+            {
+                title: "ರೋಗಿಯ ಮೂಲ ವಿವರಗಳು",
+                instruction: "ನಿಮ್ಮ ಹೆಸರು, ಜನ್ಮ ದಿನಾಂಕ, ಲಿಂಗ ಮತ್ತು ಭಾಷೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿ, ನಂತರ 'AI ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಿ →' ಒತ್ತಿ."
+            },
+            {
+                title: "ಮಾರ್ಗದರ್ಶಿತ AI ಸಮಾಲೋಚನೆ",
+                instruction: "ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ '🎙 ಮಾತನಾಡಿ' ಬಳಸಿ ಉತ್ತರಿಸಿ; ಮುಗಿದ ನಂತರ 'ಪರಿಶೀಲನೆಗೆ ಮುಂದುವರಿಯಿರಿ →' ಒತ್ತಿ."
+            },
+            {
+                title: "ಕೇಸ್ ಶೀಟ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಸಲ್ಲಿಕೆ",
+                instruction: "ನಿಮ್ಮ ವಿವರಗಳು ಮತ್ತು ಸಂಭಾಷಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ 'ವೈದ್ಯರಿಗೆ ಕೇಸ್ ಶೀಟ್ ಸಲ್ಲಿಸಿ ✓' ಒತ್ತಿ."
+            }
+        ],
+        helpNextByStage: {
+            1: "ನಿಮ್ಮ ಹೆಸರು, ಜನ್ಮ ದಿನಾಂಕ, ಲಿಂಗ ಮತ್ತು ಭಾಷೆಯನ್ನು ನಮೂದಿಸಿ, ನಂತರ ಹಂತ 2 ಕ್ಕೆ ಹೋಗಲು 'AI ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಿ →' ಕ್ಲಿಕ್ ಮಾಡಿ.",
+            2: "AI ಪ್ರಶ್ನೆಗೆ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ '🎙 ಮಾತನಾಡಿ' ಮೂಲಕ ಉತ್ತರಿಸಿ. ವಿವರಗಳನ್ನು ನೀಡಿದ ನಂತರ 'ಪರಿಶೀಲನೆಗೆ ಮುಂದುವರಿಯಿರಿ →' ಕ್ಲಿಕ್ ಮಾಡಿ.",
+            3: "ನಿಮ್ಮ ವಿವರಗಳು ಮತ್ತು ದಾಖಲೆಯನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಲು 'ವೈದ್ಯರಿಗೆ ಕೇಸ್ ಶೀಟ್ ಸಲ್ಲಿಸಿ ✓' ಕ್ಲಿಕ್ ಮಾಡಿ."
+        },
         validation: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು, ಜನ್ಮ ದಿನಾಂಕ, ಲಿಂಗ ಮತ್ತು ಆದ್ಯತೆಯ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ."
     }
 };
@@ -198,6 +247,10 @@ const progress3 = document.getElementById("progress3");
 const helpBtn = document.getElementById("helpBtn");
 const helpPanel = document.getElementById("helpPanel");
 const closeHelpBtn = document.getElementById("closeHelpBtn");
+const helpProgressBadge = document.getElementById("helpProgressBadge");
+const helpStepsList = document.getElementById("helpStepsList");
+const helpNextLabel = document.getElementById("helpNextLabel");
+const helpNextText = document.getElementById("helpNextText");
 
 const languageButtons = document.querySelectorAll(".language-btn");
 const patientLanguageSelect = document.getElementById("patientLanguage");
@@ -233,6 +286,52 @@ for (let year = currentYear; year >= 1900; year--) {
     option.value = year;
     option.textContent = year;
     dobYear.appendChild(option);
+}
+
+function renderHelpGuide() {
+    const text = translations[currentLanguage];
+    const totalSteps = text.helpSteps.length;
+    helpProgressBadge.textContent = `${text.helpBadgePrefix} ${activeStage} ${text.helpBadgeOf} ${totalSteps}`;
+
+    helpStepsList.innerHTML = "";
+    text.helpSteps.forEach((step, idx) => {
+        const stepNumber = idx + 1;
+        const isDone = stepNumber < activeStage;
+        const isCurrent = stepNumber === activeStage;
+
+        const li = document.createElement("li");
+        li.className = "help-step-item";
+        if (isDone) li.classList.add("is-done");
+        if (isCurrent) li.classList.add("is-current");
+
+        const marker = document.createElement("div");
+        marker.className = "help-step-marker";
+        marker.textContent = isDone ? "✓" : String(stepNumber);
+
+        const body = document.createElement("div");
+        body.className = "help-step-body";
+
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = step.title;
+
+        const instrEl = document.createElement("span");
+        instrEl.textContent = step.instruction;
+
+        const tagEl = document.createElement("span");
+        tagEl.className = "help-step-tag";
+        tagEl.textContent = isDone
+            ? `✓ ${text.helpCompletedTag}`
+            : isCurrent
+                ? `• ${text.helpCurrentTag}`
+                : text.helpUpcomingTag;
+
+        body.append(titleEl, instrEl, tagEl);
+        li.append(marker, body);
+        helpStepsList.appendChild(li);
+    });
+
+    helpNextLabel.textContent = text.helpNextLabel;
+    helpNextText.textContent = text.helpNextByStage[activeStage] || text.helpNextByStage[1];
 }
 
 function updateGenderOptions() {
@@ -286,7 +385,8 @@ function translatePage() {
     document.title = text.pageTitle;
 
     setText(".brand span", text.portal);
-    setText("#helpBtn", text.help);
+    setText("#helpBtn .help-label", text.help);
+    helpBtn.setAttribute("aria-label", text.help);
     setText(".page-heading .eyebrow", text.pageEyebrow);
     setText(".page-heading h1", text.pageHeading);
     setText(".heading-description", text.pageDescription);
@@ -355,8 +455,7 @@ function translatePage() {
     setText("#submitCaseSheetBtn", text.submitCaseBtn);
     setText("#backToInterviewBtn", text.backInterview);
 
-    setText(".help-panel h3", text.helpHeading);
-    setText(".help-panel p", text.helpDescription);
+    setText("#helpPanelTitle", text.helpHeading);
 
     updateDateDropdowns();
     updateGenderOptions();
@@ -366,6 +465,7 @@ function translatePage() {
     });
 
     updateCalculatedAge();
+    renderHelpGuide();
 }
 
 function changeLanguage(language) {
@@ -430,6 +530,8 @@ function getSelectedDateOfBirth() {
 }
 
 function showStage(stageNumber) {
+    activeStage = stageNumber;
+
     detailsStage.classList.remove("active");
     interviewStage.classList.remove("active");
     reviewStage.classList.remove("active");
@@ -453,6 +555,7 @@ function showStage(stageNumber) {
         showPatientReview();
     }
 
+    renderHelpGuide();
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1027,8 +1130,37 @@ submitCaseSheetBtn.addEventListener("click", async () => {
     }
 });
 
-// HELP PANEL
-helpBtn.addEventListener("click", () => helpPanel.classList.remove("hidden"));
-closeHelpBtn.addEventListener("click", () => helpPanel.classList.add("hidden"));
+// COMPACT IN-PAGE HELP POP-UP CONTROLS
+function setHelpOpen(open) {
+    helpPanel.classList.toggle("hidden", !open);
+    helpBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+        renderHelpGuide();
+    }
+}
+
+helpBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isCurrentlyOpen = !helpPanel.classList.contains("hidden");
+    setHelpOpen(!isCurrentlyOpen);
+});
+
+closeHelpBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setHelpOpen(false);
+});
+
+document.addEventListener("click", (event) => {
+    if (helpPanel.classList.contains("hidden")) return;
+    if (!helpPanel.contains(event.target) && !helpBtn.contains(event.target)) {
+        setHelpOpen(false);
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !helpPanel.classList.contains("hidden")) {
+        setHelpOpen(false);
+    }
+});
 
 translatePage();

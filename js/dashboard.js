@@ -1,4 +1,3 @@
-
 /* =====================================
    MediKiosk - Patient Dashboard
    Language Switching + Navigation
@@ -35,6 +34,18 @@ const helpPanel =
 
 const closeHelpBtn =
     document.getElementById("closeHelpBtn");
+
+const helpProgressBadge =
+    document.getElementById("helpProgressBadge");
+
+const helpStepsList =
+    document.getElementById("helpStepsList");
+
+const helpNextLabel =
+    document.getElementById("helpNextLabel");
+
+const helpNextText =
+    document.getElementById("helpNextText");
 
 
 // =====================================
@@ -88,11 +99,38 @@ const translations = {
 
         helpTitle: "How to use MediKiosk",
 
-        helpDescription:
-            "Start a consultation to share your health concerns. Your responses will help prepare information for your doctor.",
+        helpBadgePrefix: "Step",
 
-        helpPrevious:
-            "Your previous case sheets will appear in the Previous Cases section.",
+        helpBadgeOf: "of",
+
+        helpCompletedTag: "Completed",
+
+        helpCurrentTag: "Current step",
+
+        helpUpcomingTag: "Upcoming",
+
+        helpNextLabel: "What to do next:",
+
+        helpSteps: [
+            {
+                title: "Select your language",
+                instruction: "Use the top-right switcher to view the portal in English or ಕನ್ನಡ."
+            },
+            {
+                title: "Start a consultation",
+                instruction: "Click Start Consultation to enter your basic details, answer AI questions, and submit your case sheet."
+            },
+            {
+                title: "Track your case history",
+                instruction: "View submitted case sheets and doctor verification status below under Previous Cases."
+            }
+        ],
+
+        helpNextNoCases:
+            "Click 'Start Consultation' to begin your guided health intake and create your first case sheet.",
+
+        helpNextWithCases:
+            "Review your case sheets under 'Previous Cases' or click 'Start Consultation' to begin a new one.",
 
         footer: "MediKiosk · Patient Care Portal"
 
@@ -144,11 +182,38 @@ const translations = {
 
         helpTitle: "MediKiosk ಬಳಸುವುದು ಹೇಗೆ",
 
-        helpDescription:
-            "ನಿಮ್ಮ ಆರೋಗ್ಯದ ಕಾಳಜಿಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಸಮಾಲೋಚನೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ. ನಿಮ್ಮ ಉತ್ತರಗಳು ವೈದ್ಯರಿಗೆ ಮಾಹಿತಿಯನ್ನು ಸಿದ್ಧಪಡಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.",
+        helpBadgePrefix: "ಹಂತ",
 
-        helpPrevious:
-            "ನಿಮ್ಮ ಹಿಂದಿನ ಕೇಸ್ ಶೀಟ್‌ಗಳು ಹಿಂದಿನ ಪ್ರಕರಣಗಳ ವಿಭಾಗದಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+        helpBadgeOf: "/",
+
+        helpCompletedTag: "ಪೂರ್ಣಗೊಂಡಿದೆ",
+
+        helpCurrentTag: "ಪ್ರಸ್ತುತ ಹಂತ",
+
+        helpUpcomingTag: "ಮುಂದಿನದು",
+
+        helpNextLabel: "ಮುಂದೆ ಏನು ಮಾಡಬೇಕು:",
+
+        helpSteps: [
+            {
+                title: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+                instruction: "ಪೋರ್ಟಲ್ ಅನ್ನು English ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ನೋಡಲು ಮೇಲಿನ ಬಲಭಾಗದ ಭಾಷಾ ಬಟನ್ ಬಳಸಿ."
+            },
+            {
+                title: "ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಿ",
+                instruction: "ಮೂಲ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ AI ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಲು ಮತ್ತು ಕೇಸ್ ಶೀಟ್ ಸಲ್ಲಿಸಲು 'ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಿ' ಒತ್ತಿ."
+            },
+            {
+                title: "ಪ್ರಕರಣಗಳ ಇತಿಹಾಸ ನೋಡಿ",
+                instruction: "ಸಲ್ಲಿಸಿದ ಕೇಸ್ ಶೀಟ್‌ಗಳು ಮತ್ತು ವೈದ್ಯರ ಪರಿಶೀಲನಾ ಸ್ಥಿತಿಯನ್ನು ಕೆಳಗಿನ 'ಹಿಂದಿನ ಪ್ರಕರಣಗಳು' ವಿಭಾಗದಲ್ಲಿ ನೋಡಿ."
+            }
+        ],
+
+        helpNextNoCases:
+            "ನಿಮ್ಮ ಮೊದಲ ಸಮಾಲೋಚನೆ ಮತ್ತು ಕೇಸ್ ಶೀಟ್ ಪ್ರಾರಂಭಿಸಲು 'ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ.",
+
+        helpNextWithCases:
+            "'ಹಿಂದಿನ ಪ್ರಕರಣಗಳು' ವಿಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಹೊಸ ಸಮಾಲೋಚನೆಗಾಗಿ 'ಸಮಾಲೋಚನೆ ಪ್ರಾರಂಭಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ.",
 
         footer: "MediKiosk · ರೋಗಿ ಆರೈಕೆ ಪೋರ್ಟಲ್"
 
@@ -158,14 +223,68 @@ const translations = {
 
 
 // =====================================
-// 3. CURRENT LANGUAGE
+// 3. CURRENT LANGUAGE & DASHBOARD STEP STATE
 // =====================================
 
 let currentLanguage = "en";
+let hasExistingCases = false;
 
 
 // =====================================
-// 4. CHANGE PAGE LANGUAGE
+// 4. RENDER STEP-BY-STEP HELP POP-UP
+// =====================================
+
+function renderDashboardHelp() {
+    const text = translations[currentLanguage];
+    const currentStepNumber = hasExistingCases ? 3 : 2;
+    const totalSteps = text.helpSteps.length;
+
+    helpProgressBadge.textContent = `${text.helpBadgePrefix} ${currentStepNumber} ${text.helpBadgeOf} ${totalSteps}`;
+    helpStepsList.innerHTML = "";
+
+    text.helpSteps.forEach((step, idx) => {
+        const stepNumber = idx + 1;
+        const isDone = stepNumber < currentStepNumber;
+        const isCurrent = stepNumber === currentStepNumber;
+
+        const li = document.createElement("li");
+        li.className = "help-step-item";
+        if (isDone) li.classList.add("is-done");
+        if (isCurrent) li.classList.add("is-current");
+
+        const marker = document.createElement("div");
+        marker.className = "help-step-marker";
+        marker.textContent = isDone ? "✓" : String(stepNumber);
+
+        const body = document.createElement("div");
+        body.className = "help-step-body";
+
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = step.title;
+
+        const instrEl = document.createElement("span");
+        instrEl.textContent = step.instruction;
+
+        const tagEl = document.createElement("span");
+        tagEl.className = "help-step-tag";
+        tagEl.textContent = isDone
+            ? `✓ ${text.helpCompletedTag}`
+            : isCurrent
+                ? `• ${text.helpCurrentTag}`
+                : text.helpUpcomingTag;
+
+        body.append(titleEl, instrEl, tagEl);
+        li.append(marker, body);
+        helpStepsList.appendChild(li);
+    });
+
+    helpNextLabel.textContent = text.helpNextLabel;
+    helpNextText.textContent = hasExistingCases ? text.helpNextWithCases : text.helpNextNoCases;
+}
+
+
+// =====================================
+// 5. CHANGE PAGE LANGUAGE
 // =====================================
 
 function changeLanguage(language) {
@@ -198,6 +317,8 @@ function changeLanguage(language) {
     document.getElementById("brandSubtitle").textContent =
         text.brandSubtitle;
 
+    helpBtn.setAttribute("aria-label", text.help);
+
 
     // Highlight selected language
     languageButtons.forEach(function (button) {
@@ -216,11 +337,13 @@ function changeLanguage(language) {
         language
     );
 
+    renderDashboardHelp();
+
 }
 
 
 // =====================================
-// 5. LANGUAGE BUTTON EVENTS
+// 6. LANGUAGE BUTTON EVENTS
 // =====================================
 
 languageButtons.forEach(function (button) {
@@ -237,7 +360,7 @@ languageButtons.forEach(function (button) {
 
 
 // =====================================
-// 6. START CONSULTATION NAVIGATION
+// 7. START CONSULTATION NAVIGATION
 // =====================================
 
 startConsultationBtn.addEventListener("click", function () {
@@ -248,36 +371,39 @@ startConsultationBtn.addEventListener("click", function () {
 
 
 // =====================================
-// 7. OPEN HELP PANEL
+// 8. COMPACT IN-PAGE HELP POP-UP CONTROLS
 // =====================================
 
-helpBtn.addEventListener("click", function () {
+function setHelpOpen(open) {
+    helpPanel.classList.toggle("hidden", !open);
+    helpBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+        renderDashboardHelp();
+    }
+}
 
-    helpPanel.classList.toggle("hidden");
-
-    const isOpen = !helpPanel.classList.contains("hidden");
-
-    helpBtn.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
+helpBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    const isCurrentlyOpen = !helpPanel.classList.contains("hidden");
+    setHelpOpen(!isCurrentlyOpen);
 });
 
+closeHelpBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    setHelpOpen(false);
+});
 
-// =====================================
-// 8. CLOSE HELP PANEL
-// =====================================
+document.addEventListener("click", function (event) {
+    if (helpPanel.classList.contains("hidden")) return;
+    if (!helpPanel.contains(event.target) && !helpBtn.contains(event.target)) {
+        setHelpOpen(false);
+    }
+});
 
-closeHelpBtn.addEventListener("click", function () {
-
-    helpPanel.classList.add("hidden");
-
-    helpBtn.setAttribute(
-        "aria-expanded",
-        "false"
-    );
-
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !helpPanel.classList.contains("hidden")) {
+        setHelpOpen(false);
+    }
 });
 
 
@@ -346,6 +472,8 @@ async function loadPatientCaseSheets() {
         caseList.replaceChildren();
 
         const caseSheets = data.case_sheets || [];
+        hasExistingCases = caseSheets.length > 0;
+        renderDashboardHelp();
 
         if (caseSheets.length === 0) {
 

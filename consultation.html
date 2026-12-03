@@ -7,11 +7,11 @@
 
     <title>MediKiosk | Consultation</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
+        href="[https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap)"
         rel="stylesheet">
 
     <link rel="stylesheet" href="css/consultation.css">
@@ -42,8 +42,9 @@
                 </button>
             </div>
 
-            <button class="help-btn" id="helpBtn" type="button">
-                Help
+            <button class="help-btn" id="helpBtn" type="button" aria-expanded="false" aria-controls="helpPanel">
+                <span class="help-icon" aria-hidden="true">?</span>
+                <span class="help-label">Help</span>
             </button>
 
         </div>
@@ -413,22 +414,29 @@
         </section>
 
 
-        <!-- HELP PANEL -->
+        <!-- COMPACT IN-PAGE STEP-BY-STEP HELP POP-UP -->
 
-        <div class="help-panel hidden" id="helpPanel">
+        <aside class="help-panel hidden" id="helpPanel" role="dialog" aria-modal="false" aria-labelledby="helpPanelTitle">
 
-            <button class="close-help" id="closeHelpBtn" type="button" aria-label="Close help">
-                ×
-            </button>
+            <div class="help-panel-top">
+                <div>
+                    <span class="help-status-pill" id="helpProgressBadge">Step 1 of 3</span>
+                    <h3 id="helpPanelTitle">Need help?</h3>
+                </div>
 
-            <h3>Need help?</h3>
+                <button class="close-help" id="closeHelpBtn" type="button" aria-label="Close help">
+                    ×
+                </button>
+            </div>
 
-            <p>
-                Enter your basic profile details first, answer each AI follow-up question in Step 2,
-                and submit your case sheet on the final review step.
-            </p>
+            <ol class="help-steps-list" id="helpStepsList"></ol>
 
-        </div>
+            <div class="help-next-box">
+                <strong id="helpNextLabel">Next step:</strong>
+                <p id="helpNextText"></p>
+            </div>
+
+        </aside>
 
     </main>
 
