@@ -5,26 +5,6 @@
    Zero white or smoky-white glare
 ===================================== */
 
-@font-face {
-    font-family: "Editorial Today Serif";
-    src: local("Editorial Today Serif"), local("Editorial Today"),
-         url("../assets/fonts/EditorialTodaySerif-Regular.woff2") format("woff2"),
-         url("../assets/fonts/EditorialTodaySerif-Regular.ttf") format("truetype");
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Boldonse";
-    src: local("Boldonse"),
-         url("../assets/fonts/Boldonse-Regular.woff2") format("woff2"),
-         url("../assets/fonts/Boldonse-Regular.ttf") format("truetype");
-    font-weight: 400 800;
-    font-style: normal;
-    font-display: swap;
-}
-
 :root {
     --vermilion-red: #E43D12;
     --rose-coral: #D6536D;

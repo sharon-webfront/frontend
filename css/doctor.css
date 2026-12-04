@@ -4,26 +4,6 @@
    Fonts: MONTECH V.02 & Lenia Sans
 ===================================== */
 
-@font-face {
-    font-family: "MONTECH V.02";
-    src: local("MONTECH V.02"), local("Montech V.02"),
-         url("../assets/fonts/MONTECH-V02.woff2") format("woff2"),
-         url("../assets/fonts/MONTECH-V02.ttf") format("truetype");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Lenia Sans";
-    src: local("Lenia Sans"),
-         url("../assets/fonts/LeniaSans-Regular.woff2") format("woff2"),
-         url("../assets/fonts/LeniaSans-Regular.ttf") format("truetype");
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-}
-
 :root {
     --white-smoke: #F0F0F0;
     --pure-white: #FFFFFF;
